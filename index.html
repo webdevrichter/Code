@@ -1,0 +1,1787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Peakademy Code — Learn to code by building</title>
+<meta name="description" content="code.peakademy.com — a learn-by-building school for software engineering and AI. A fast zero-start path for complete beginners, and a faster returner path for people coming back to code." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f5f3;
+    --bg-2:#eceee9;
+    --surface:#ffffff;
+    --surface-2:#f8f9f7;
+    --ink:#131713;
+    --ink-2:#3d443d;
+    --muted:#5f665f;
+    --line:#dde0d9;
+    --line-strong:#c9cdc2;
+    --teal:#0c6b58;
+    --teal-bright:#0e9f6e;
+    --teal-soft:#e3f2ec;
+    --indigo:#2f3a8a;
+    --indigo-soft:#e7e9f7;
+    --amber:#92400e;
+    --amber-soft:#fdf0dd;
+    --violet:#5b2ea6;
+    --violet-soft:#efe8fb;
+    --code-bg:#121612;
+    --code-ink:#e6ede6;
+    --code-green:#7ee2a8;
+    --code-amber:#fbbf24;
+    --code-blue:#93c5fd;
+    --code-num:#f0a35e;
+    --radius:18px;
+    --radius-sm:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e110e;
+      --bg-2:#151915;
+      --surface:#171b17;
+      --surface-2:#1c201c;
+      --ink:#eef2ee;
+      --ink-2:#c6ccc6;
+      --muted:#9aa39a;
+      --line:#2a2f2a;
+      --line-strong:#3a403a;
+      --teal:#3ecf9e;
+      --teal-bright:#3ecf9e;
+      --teal-soft:#14352a;
+      --indigo:#a5b0ff;
+      --indigo-soft:#23284d;
+      --amber:#f5b86b;
+      --amber-soft:#3d2c12;
+      --violet:#c4a6ff;
+      --violet-soft:#2e214d;
+      --code-bg:#0a0d0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a{color:inherit}
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+  .page-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{
+    width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;flex:none;
+  }
+  .brand-text{line-height:1.15}
+  .brand-text strong{display:block;font-size:16px;letter-spacing:-.01em}
+  .brand-text span{display:block;font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  nav.main{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.main a{
+    text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-2);
+    padding:9px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{background:var(--surface);color:var(--ink)}
+  nav.main a.cta{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ nav.main a.cta{color:#08130e} }
+  @media (max-width:720px){ nav.main a:not(.cta){display:none} }
+
+  /* Hero */
+  .hero{padding-top:52px;padding-bottom:28px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:32px} }
+  .domain-line{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--teal);
+    border:1px solid var(--line-strong);background:var(--surface);
+    padding:7px 12px;border-radius:999px;margin-bottom:20px;
+  }
+  .domain-line i{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);display:inline-block}
+  h1{
+    font-family:"Newsreader", Georgia, serif;
+    font-size:clamp(2.4rem, 5.2vw, 3.9rem);
+    line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;
+  }
+  h1 em{font-style:normal;color:var(--teal);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+  .hero p.lede{font-size:19px;color:var(--ink-2);margin:0 0 14px;max-width:34em}
+  .hero p.lede strong{color:var(--ink)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 20px;border-radius:12px;
+    font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#07130d} }
+  .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+  .hero-note{font-size:14.5px;color:var(--muted);max-width:36em}
+  .hero-note strong{color:var(--ink-2)}
+
+  /* Code window */
+  .code-window{background:var(--code-bg);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);border:1px solid #00000022}
+  .code-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #ffffff1a}
+  .code-bar span{width:11px;height:11px;border-radius:50%;background:#3a403a;display:block}
+  .code-bar span:first-child{background:#e0655a}.code-bar span:nth-child(2){background:#e8b34b}.code-bar span:nth-child(3){background:#3ecf9e}
+  .code-bar em{font-style:normal;margin-left:8px;color:#9aa39a;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .code-window pre{margin:0;padding:18px 18px 8px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.75;color:var(--code-ink)}
+  .c-tag{color:var(--code-blue)} .c-attr{color:var(--code-amber)} .c-str{color:var(--code-green)} .c-num{color:var(--code-num)} .c-com{color:#8b958b}
+  .code-output{border-top:1px solid #ffffff1a;padding:14px 18px 18px}
+  .code-output-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#9aa39a;margin-bottom:8px}
+  .preview-box{background:#ffffff;color:#131713;border-radius:10px;padding:16px}
+  .preview-box h3{margin:0 0 4px;font-size:19px}
+  .preview-box p{margin:0;font-size:14.5px;color:#4b5563}
+  .preview-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .preview-controls button{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;cursor:pointer;
+    border:1px solid #ffffff33;background:#ffffff12;color:#e6ede6;
+    padding:9px 13px;border-radius:999px;min-height:38px;
+  }
+  .preview-controls button:hover,.preview-controls button:focus-visible{background:#ffffff24}
+  .try-label{font-size:13px;color:#9aa39a;margin-top:10px}
+
+  /* Sections */
+  section{padding:44px 0}
+  .section-head{max-width:720px;margin-bottom:26px}
+  .section-head h2{
+    font-family:"Newsreader", Georgia, serif;
+    font-size:clamp(1.8rem, 3.4vw, 2.5rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;
+  }
+  .section-head p{margin:0;color:var(--ink-2);font-size:17.5px}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* Path chooser */
+  .paths{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+  @media (max-width:860px){ .paths{grid-template-columns:1fr} }
+  .path{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .path.featured{border:2px solid var(--teal);padding:25px}
+  .path-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .path-tag{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 10px;border-radius:999px;
+  }
+  .tag-start{background:var(--teal-soft);color:var(--teal)}
+  .tag-return{background:var(--indigo-soft);color:var(--indigo)}
+  .path-time{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap;padding-top:4px}
+  .path h3{font-size:23px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  .path p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
+  .path ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:9px}
+  .path ul li{display:flex;gap:10px;font-size:15.5px;color:var(--ink-2)}
+  .path ul li::before{content:"—";color:var(--teal);font-weight:700;flex:none}
+  .path.returner ul li::before{color:var(--indigo)}
+  .path .btn{margin-top:auto;align-self:flex-start}
+  .btn-indigo{background:var(--indigo);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-indigo{color:#0b0d24} }
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+
+  .plain-english{
+    margin-top:18px;background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:var(--radius);padding:22px 24px;
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  }
+  @media (max-width:720px){ .plain-english{grid-template-columns:1fr} }
+  .plain-english h4{margin:0 0 6px;font-size:16.5px}
+  .plain-english p{margin:0;font-size:15.5px;color:var(--ink-2)}
+  .plain-english .mono{font-size:13px;color:var(--teal)}
+
+  /* Devices */
+  .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){ .device-grid{grid-template-columns:1fr} }
+  .device-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+  .device-panel h3{margin:12px 0 8px;font-size:19px}
+  .device-panel p{margin:0 0 10px;color:var(--ink-2);font-size:15.5px}
+  .device-panel p:last-child{margin-bottom:0}
+  .dev-pill{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px;
+  }
+  .dev-phone{background:var(--teal-soft);color:var(--teal)}
+  .dev-computer{background:var(--amber-soft);color:var(--amber)}
+  .device-bridge{
+    margin-top:18px;background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:var(--radius);padding:22px 24px;
+  }
+  .device-bridge p{margin:0 0 10px;color:var(--ink-2);font-size:16px;max-width:52em}
+  .device-bridge p:last-child{margin-bottom:0}
+  .device-bridge strong{color:var(--ink)}
+  .panel-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .tab-panel .panel-meta h4{margin:0}
+
+
+  /* Fast principles — rows, not cards */
+  .fast-rows{border-top:1px solid var(--line)}
+  .fast-row{
+    display:grid;grid-template-columns:56px 220px 1fr;gap:18px;
+    padding:20px 4px;border-bottom:1px solid var(--line);align-items:start;
+  }
+  @media (max-width:720px){ .fast-row{grid-template-columns:44px 1fr} .fast-row p{grid-column:2} }
+  .fast-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;color:var(--teal)}
+  .fast-row h3{margin:2px 0 0;font-size:17.5px}
+  .fast-row p{margin:0;color:var(--ink-2);font-size:16px}
+
+  /* Weeks timeline */
+  .weeks{display:grid;gap:0}
+  .week{
+    display:grid;grid-template-columns:150px 1fr 300px;gap:22px;
+    padding:22px 0;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .week:first-child{border-top:1px solid var(--line)}
+  @media (max-width:860px){ .week{grid-template-columns:1fr;gap:8px} }
+  .week-when{font-family:"IBM Plex Mono",monospace}
+  .week-when strong{display:block;font-size:15px;color:var(--teal)}
+  .week-when span{font-size:13px;color:var(--muted)}
+  .week h3{margin:0 0 6px;font-size:19px}
+  .week p{margin:0;color:var(--ink-2);font-size:16px;max-width:38em}
+  .week-build{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;
+  }
+  .week-build span{display:block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .week-build strong{font-size:15.5px;line-height:1.4;display:block}
+  .week-build small{display:block;margin-top:5px;color:var(--muted);font-size:13.5px;line-height:1.45}
+
+  /* Lesson anatomy */
+  .lesson-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .lesson-shell + .lesson-shell{margin-top:28px}
+  .lesson-shell ol.steps{margin:0 0 14px;padding-left:22px;color:var(--ink-2);display:grid;gap:8px;max-width:44em}
+  .lesson-shell ol.steps li{padding-left:2px}
+  .lesson-shell ol.steps strong{color:var(--ink)}
+  .lesson-head{padding:24px 26px 0}
+  .lesson-head h3{margin:0 0 6px;font-size:22px}
+  .lesson-head p{margin:0;color:var(--ink-2)}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;padding:20px 26px 0}
+  .tabs::before{
+    content:"Tap a part to open it — work through them in order, 1 → 2 → 3:";
+    flex:1 1 100%;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:2px;
+  }
+  .tabs button{
+    font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    flex:1 1 170px;min-height:58px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:2px solid var(--teal);background:var(--surface);color:var(--ink);
+    border-radius:14px;padding:12px 16px;
+    box-shadow:0 3px 0 var(--teal);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .tabs button::after{content:"›";font-size:22px;line-height:1;color:var(--teal);font-weight:700}
+  .tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--teal)}
+  .tabs button:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+  .tabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 3px 0 var(--ink)}
+  .tabs button[aria-selected="true"]::after{content:"▾";color:#fff;font-size:18px}
+  @media (prefers-color-scheme: dark){ .tabs button[aria-selected="true"]{color:#07130d} .tabs button[aria-selected="true"]::after{color:#07130d} }
+  @media (max-width:640px){ .tabs{flex-direction:column} .tabs button{flex:1 1 auto;width:100%} }
+  .lesson-shell{scroll-margin-top:96px}
+  /* How lessons work */
+  .how-box{
+    background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:28px;
+  }
+  .how-box h3{margin:0 0 6px;font-size:19px}
+  .how-box > p{margin:0 0 16px;color:var(--ink-2);max-width:46em}
+  .how-box.returner{background:var(--indigo-soft);border-color:var(--indigo)}
+  .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  @media (max-width:760px){ .how-steps{grid-template-columns:1fr} }
+  .how-steps.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1000px){ .how-steps.four{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:760px){ .how-steps.four{grid-template-columns:1fr} }
+  .how-step{display:flex;gap:12px;align-items:flex-start}
+  .how-num{
+    width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;flex:none;
+    display:grid;place-items:center;font-weight:700;font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){ .how-num{color:#07130d} }
+  .how-step p{margin:0;font-size:15.5px;color:var(--ink-2)}
+  .how-step p strong{color:var(--ink);display:block;font-size:16px}
+  /* In-panel navigation (buttons injected by the lesson script) */
+  .panel-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+  .panel-nav .btn{flex:1 1 200px;min-height:54px}
+  .tab-panel{padding:22px 26px 28px;display:none}
+  .tab-panel.active{display:block}
+  .tab-panel h4{margin:0 0 8px;font-size:17px}
+  .tab-panel p{margin:0 0 12px;color:var(--ink-2);max-width:44em}
+  .tab-panel pre{
+    background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:16px;overflow:auto;
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;margin:0;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  @media (max-width:640px){
+    .code-window pre{white-space:pre-wrap;word-break:break-word}
+  }
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:44em}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15.5px;color:var(--ink-2);
+  }
+  .check-box{
+    width:22px;height:22px;border-radius:6px;border:2px solid var(--teal);color:var(--teal);
+    display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;margin-top:1px;background:var(--teal-soft);
+  }
+  .checklist li:nth-child(n+3) .check-box{background:transparent}
+  .checklist li:nth-child(n+3) .check-box::after{content:"";}
+
+  /* Returner roadmap */
+  .roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){ .roadmap{grid-template-columns:1fr} }
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .stage-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--indigo);font-weight:600;margin-bottom:8px}
+  .stage h3{margin:0 0 7px;font-size:18.5px}
+  .stage p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .stage .build-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+  .stage .build-line strong{color:var(--ink)}
+
+  /* AI track */
+  .ai-band{background:var(--ink);color:var(--bg);border-radius:22px;padding:34px 30px}
+  @media (prefers-color-scheme: dark){ .ai-band{background:#1e142f} }
+  .ai-band h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,3vw,2.3rem);margin:0 0 10px;line-height:1.15}
+  .ai-band > p{color:color-mix(in srgb, var(--bg) 78%, transparent);max-width:44em;margin:0 0 24px;font-size:17px}
+  .ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:860px){ .ai-grid{grid-template-columns:1fr} }
+  .ai-item h3{font-size:17.5px;margin:0 0 7px}
+  .ai-item p{margin:0;font-size:15.5px;color:color-mix(in srgb, var(--bg) 74%, transparent)}
+  .ai-item .mono{font-size:12.5px;color:#c4a6ff;display:block;margin-bottom:8px}
+
+  /* Proof tracker */
+  .proof-goal{
+    background:var(--teal-soft);border:1px solid var(--teal);border-radius:var(--radius);
+    padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:8px;
+  }
+  @media (max-width:640px){ .proof-goal{grid-template-columns:1fr} }
+  .proof-goal span.label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+  .proof-goal h3{margin:0 0 6px;font-size:22px;line-height:1.25}
+  .proof-goal p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:40em}
+  .goal-status{
+    text-align:center;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:16px 20px;min-width:170px;
+  }
+  .goal-status strong{display:block;font-size:20px;color:var(--amber);line-height:1.2}
+  .goal-status span{font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .tracker{border-top:1px solid var(--line);margin-top:18px}
+  .track-row{
+    display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:start;
+    padding:17px 4px;border-bottom:1px solid var(--line);
+  }
+  @media (max-width:720px){ .track-row{grid-template-columns:1fr auto} .track-row .track-when{grid-column:1 / -1} }
+  .track-when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);padding-top:3px}
+  .track-row h3{margin:0 0 3px;font-size:16.5px}
+  .track-row p{margin:0;color:var(--ink-2);font-size:15px;max-width:44em}
+  .pill{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.04em;
+    padding:6px 11px;border-radius:999px;white-space:nowrap;margin-top:2px;
+  }
+  .pill-done{background:var(--teal-soft);color:var(--teal)}
+  .pill-now{background:var(--amber-soft);color:var(--amber)}
+  .pill-next{background:var(--surface-2);color:var(--muted);border:1px solid var(--line-strong)}
+  .proof-note{margin-top:18px;font-size:15.5px;color:var(--ink-2);max-width:46em}
+  .proof-note strong{color:var(--ink)}
+
+  /* Build log */
+  .log{border-top:1px solid var(--line)}
+  .log-row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line)}
+  @media (max-width:640px){ .log-row{grid-template-columns:1fr;gap:4px} }
+  .log-row time{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);padding-top:3px}
+  .log-row h3{margin:0 0 4px;font-size:17px}
+  .log-row p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:46em}
+
+  /* Honest box + FAQ */
+  .honest{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;background:var(--surface);
+  }
+  @media (max-width:760px){ .honest{grid-template-columns:1fr} }
+  .honest > div{padding:26px}
+  .honest > div + div{border-left:1px solid var(--line)}
+  @media (max-width:760px){ .honest > div + div{border-left:0;border-top:1px solid var(--line)} }
+  .honest h3{margin:0 0 10px;font-size:18px}
+  .honest ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:15.5px;display:grid;gap:7px}
+  details.faq{border-bottom:1px solid var(--line);padding:6px 0}
+  details.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:12px 4px;min-height:44px;display:flex;align-items:center}
+  details.faq p{margin:0 4px 16px;color:var(--ink-2);max-width:46em}
+
+  /* CTA + footer */
+  .final-cta{text-align:left;padding-top:48px;padding-bottom:8px}
+  .final-cta h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;margin:0 0 12px;max-width:18em}
+  .final-cta p{color:var(--ink-2);max-width:40em;margin:0 0 22px;font-size:17.5px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 34px}
+  .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+  .footer-inner a{padding:6px 0;display:inline-block;min-height:32px}
+  .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* In-lesson editor — the Weeks 1–2 phone bridge the lessons promise */
+  .editor{margin-top:16px;border:1.5px solid var(--teal);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .editor-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;padding:12px 16px;background:var(--teal-soft);border-bottom:1px solid var(--line)}
+  .editor-head strong{font-size:15.5px}
+  .editor-head span{font-size:13.5px;color:var(--ink-2)}
+  .editor textarea{
+    display:block;width:100%;min-height:230px;resize:vertical;border:0;padding:14px 16px;
+    font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.65;
+    background:var(--code-bg);color:var(--code-ink);
+  }
+  .editor.tall textarea{min-height:350px}
+  .editor textarea:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
+  .editor-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+  .editor-title{font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .editor iframe{display:none;width:100%;height:300px;border:0;border-top:1px solid var(--line);background:#fff}
+  .editor iframe.on{display:block}
+
+  /* Lesson video — "Watch this part" player at the top of every part */
+  .lesson-video{margin:0 0 18px;border:1.5px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--code-bg)}
+  .lesson-video-label{
+    display:flex;align-items:center;gap:9px;padding:11px 16px;
+    font-weight:700;font-size:15.5px;color:var(--ink);
+    background:var(--surface-2);border-bottom:1px solid var(--line);
+  }
+  .lesson-video-label::before{
+    content:"";flex:none;width:0;height:0;
+    border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid var(--teal);
+  }
+  .lesson-video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .lesson-video video:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
+  /* Tap-to-load facade — at rest there is no <video> element on the page,
+     only a still poster frame with a play button. The real player is
+     created by script only when tapped, so a phone webview never has to
+     juggle twelve live video decoders at once. */
+  .video-facade{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;font:inherit;text-align:left}
+  .video-facade .video-poster{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .video-play-badge{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    display:flex;align-items:center;justify-content:center;
+    width:68px;height:68px;border-radius:50%;
+    background:rgba(10,20,16,.72);color:#fff;
+    border:2px solid rgba(255,255,255,.85);
+  }
+  .video-facade:hover .video-play-badge,.video-facade:focus-visible .video-play-badge{background:var(--teal)}
+  .video-facade:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
+  .video-duration{
+    position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:6px;
+    background:rgba(10,20,16,.78);color:#fff;font-size:13px;font-weight:600;
+    font-family:"IBM Plex Mono",monospace;
+  }
+  /* "Watch on its own page" — the fullscreen-safe path, a solid bar under
+     every poster. Tapping it swaps the whole heavy lesson page for a bare
+     stage holding only this video (see #video-stage below): some phone
+     webviews freeze when a <video> buried in a long page goes fullscreen,
+     and no page code can fix the webview's own fullscreen path — so the
+     video gets a nearly empty page of its own instead. */
+  .video-open-btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;padding:13px 16px;border:0;cursor:pointer;font:inherit;
+    background:var(--teal);color:#fff;font-weight:700;font-size:15.5px;
+  }
+  .video-open-btn:hover{filter:brightness(1.1)}
+  .video-open-btn:focus-visible{outline:3px solid var(--teal-bright);outline-offset:-3px}
+  /* The standalone video stage — a direct child of <body>, hidden until
+     opened. While it is open, body.stage-open hides EVERY other element
+     on the page, so the only thing rendered is the back bar and the one
+     video: native fullscreen then runs on a nearly empty page. */
+  #video-stage{
+    min-height:100vh;min-height:100dvh;background:#070a09;color:#fff;
+    display:flex;flex-direction:column;
+  }
+  #video-stage[hidden]{display:none}
+  body.stage-open > *:not(#video-stage){display:none !important}
+  .stage-bar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 16px;padding-top:max(12px, env(safe-area-inset-top, 0px));
+    background:#101613;border-bottom:1px solid #26302a;
+  }
+  .stage-close{
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    padding:10px 16px;border-radius:10px;border:1.5px solid #3ecf9e;
+    background:transparent;color:#3ecf9e;
+  }
+  .stage-close:hover{background:rgba(62,207,158,.12)}
+  .stage-close:focus-visible{outline:3px solid #3ecf9e;outline-offset:2px}
+  .stage-title{font-weight:700;font-size:16px}
+  .stage-video-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:16px}
+  .stage-video-wrap video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000}
+  .stage-video-wrap video:focus-visible{outline:3px solid #3ecf9e;outline-offset:2px}
+  .stage-alt{
+    padding:0 16px 20px;text-align:center;font-size:14.5px;color:#b9c6bf;
+    padding-bottom:max(20px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .stage-alt a{color:#3ecf9e;font-weight:600}
+
+  /* Side inset guarantee — declared last with higher specificity (body .page-wrap)
+     so no component padding shorthand (.hero, .header-inner, .final-cta, …)
+     can ever override the 20px left/right gutter on any viewport. */
+  body .page-wrap{padding-left:20px;padding-right:20px}
+</style>
+<noscript><style>
+  /* No JavaScript: show every lesson part stacked, so the lessons
+     can simply be read by scrolling. */
+  .tab-panel{display:block !important}
+  .tabs{display:none}
+</style></noscript>
+</head>
+<body>
+
+<header class="site">
+  <div class="page-wrap header-inner">
+    <a class="brand" href="#top" aria-label="Peakademy Code home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text">
+        <strong>Peakademy Code</strong>
+        <span>code.peakademy.com</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#start">Start here</a>
+      <a href="#devices">Phone or computer?</a>
+      <a href="#beginner">Beginner path</a>
+      <a href="#returner">Returner path</a>
+      <a href="#ai">AI track</a>
+      <a href="#proof">Proof</a>
+      <a href="#log">Build log</a>
+      <a class="cta" href="#beginner">Start Week 1</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="page-wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="domain-line"><i></i> A new Peakademy school · Learn by building</span>
+        <h1>Learn to code by <em>building</em> — starting today, even from zero.</h1>
+        <p class="lede">Peakademy Code is a school where <strong>every lesson ends with something you built</strong>. No theory-only lessons. No watching for weeks before you touch anything.</p>
+        <p class="lede">New to code entirely? There is a fast zero-start path made for you. Coming back after time away? There is a faster returner path. Both are learned in public — the teacher is on the same road, building real sites as he learns.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#beginner">I'm a complete beginner →</a>
+          <a class="btn btn-secondary" href="#returner">I have some background</a>
+        </div>
+        <p class="hero-note"><strong>Fast, honestly defined:</strong> fast here means <strong>no wasted steps</strong> — one stack, building from Day 1, nothing taught twice. It does not mean skipping understanding. If you don't understand it, we don't move on.</p>
+      </div>
+
+      <div>
+        <div class="code-window" aria-label="Your first lesson: a web page in code, and what it makes">
+          <div class="code-bar"><span></span><span></span><span></span><em>lesson-01 — my-first-page.html</em></div>
+          <pre><code><span class="c-com">&lt;!-- This is code. A browser reads it</span>
+<span class="c-com">     and turns it into a page. --&gt;</span>
+
+<span class="c-tag">&lt;h1</span> <span class="c-attr">id</span>=<span class="c-str">"title"</span><span class="c-tag">&gt;</span>Hello, I'm learning<span class="c-tag">&lt;/h1&gt;</span>
+<span class="c-tag">&lt;p&gt;</span>This page exists because I wrote it.<span class="c-tag">&lt;/p&gt;</span>
+<span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-str">"cheer()"</span><span class="c-tag">&gt;</span>Press me<span class="c-tag">&lt;/button&gt;</span></code></pre>
+          <div class="code-output">
+            <div class="code-output-label">What it makes — try it</div>
+            <div class="preview-box">
+              <h3 id="previewTitle">Hello, I'm learning</h3>
+              <p id="previewText">This page exists because I wrote it.</p>
+            </div>
+            <div class="preview-controls">
+              <button type="button" id="btnCheer">Run cheer()</button>
+              <button type="button" id="btnColour">Change the colour</button>
+              <button type="button" id="btnReset">Start over</button>
+            </div>
+            <p class="try-label">That button working? That's JavaScript. You'll write your own version in Lesson 3 — in your second week, once your first page is live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- CHOOSE YOUR START -->
+  <section id="start">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2>Two doors into the same school</h2>
+        <p>Pick the door that matches where you honestly are today. Both doors lead to the same place: a working software engineer who can build, test, and explain real things. You can switch doors any time — nothing is locked.</p>
+      </div>
+
+      <div class="paths">
+        <article class="path featured">
+          <div class="path-top">
+            <span class="path-tag tag-start">Start here · Most people</span>
+            <span class="path-time">8 weeks to first portfolio</span>
+          </div>
+          <h3>Beginner Fast Path — from absolute zero</h3>
+          <p>You don't know what code is yet. That's fine — that's exactly who this path was built for. We start with <strong>“what is code?”</strong> in plain words, take tiny steps, and you build something small in every single lesson.</p>
+          <ul>
+            <li>Plain English first — every new word explained the moment it appears</li>
+            <li>One stack only: the web (HTML, CSS, JavaScript) — no tool-hopping</li>
+            <li>Your first working page live in <strong>Week 1</strong>, not month 3</li>
+            <li>Every lesson ends with a build + a short “did it really work?” check</li>
+          </ul>
+          <a class="btn btn-primary" href="#beginner">See the week-by-week plan</a>
+        </article>
+
+        <article class="path returner">
+          <div class="path-top">
+            <span class="path-tag tag-return">Returner path</span>
+            <span class="path-time">The founder's own track</span>
+          </div>
+          <h3>Returner Path — you studied this before</h3>
+          <p>For people with a background to rebuild — like this school's founder: a computer science graduate returning after ~10 years in sales, marketing and advertising, now relearning properly while shipping real client sites.</p>
+          <ul>
+            <li>Systems first: how software actually works, not syntax drills</li>
+            <li>JavaScript → testing → React → backend → automation + CI</li>
+            <li>Every stage tied to a real site already live and earning</li>
+          </ul>
+          <a class="btn btn-indigo" href="#returner">See the returner roadmap</a>
+        </article>
+      </div>
+
+      <div class="plain-english" aria-label="Plain English definitions">
+        <div>
+          <h4>So… what <em>is</em> code?</h4>
+          <p>Code is <strong>instructions written for a computer</strong>, in a language the computer can follow exactly. Like a recipe — except the computer follows it perfectly, every time, and complains loudly when a step is missing.</p>
+        </div>
+        <div>
+          <h4>And a software engineer?</h4>
+          <p>Someone who <strong>writes those instructions, checks they work, and fixes them when they don't</strong>. That's the whole job description this school trains: build it, test it, explain it. <span class="mono">Lesson 1 starts right there →</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- PHONE OR COMPUTER -->
+  <section id="devices" aria-labelledby="devices-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="devices-h">Phone or computer? Start with what you have</h2>
+        <p>You don't need to buy anything to begin. Reading and watching are made for the phone; building is made for a computer — and every lesson is labelled part by part, <strong>Phone OK</strong> or <strong>Computer needed</strong>, so you know before you start, never halfway through.</p>
+      </div>
+
+      <div class="device-grid">
+        <div class="device-panel">
+          <span class="dev-pill dev-phone">Phone OK</span>
+          <h3>Reading, watching and reviewing</h3>
+          <p>Part 1 of every lesson — the idea, in plain words, with a video at the top of the part — is made to be watched or read on a phone: on the train, on a work break, wherever you have ten quiet minutes.</p>
+          <p>Reviewing what you learned, re-reading a checklist, and checking your progress all work on a phone too. This whole site is built to be read comfortably on one.</p>
+        </div>
+        <div class="device-panel">
+          <span class="dev-pill dev-computer">Computer needed</span>
+          <h3>The build exercises</h3>
+          <p>Part 2 of every lesson is hands-on: you type real code and make a real thing. On a phone keyboard that is slow and error-prone — and no working software engineer writes code that way. We won't pretend a phone is enough for this part.</p>
+          <p>From Week 3 on — real projects, testing tools, React — a computer isn't optional. That's not a sales pitch; it's the honest shape of the job you're training for.</p>
+        </div>
+      </div>
+
+      <div class="device-bridge">
+        <p><strong>The bridge for your first two weeks:</strong> the Week 1–2 lessons include a small code editor inside the lesson itself, so if all you have is a phone, you can still do those early exercises right here, on the phone. The phone carries you through the start — it just can't carry the whole road.</p>
+        <p><strong>You can start today with just a phone. To finish the course and get hired, you'll need any basic laptop — it does not need to be expensive.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- WHY IT'S FAST -->
+  <section aria-labelledby="fast-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="fast-h">How a beginner path can be fast <em>and</em> honest</h2>
+        <p>Most beginner courses are slow because of waste, not because learning is slow. We cut the waste — never the understanding.</p>
+      </div>
+      <div class="fast-rows">
+        <div class="fast-row">
+          <span class="fast-num">01</span>
+          <h3>One stack, start to finish</h3>
+          <p>Beginners lose months jumping between languages and tools. Here it's the web stack only — HTML, CSS, JavaScript — until you can build real things with it. One road, walked properly, beats five roads walked halfway.</p>
+        </div>
+        <div class="fast-row">
+          <span class="fast-num">02</span>
+          <h3>Building from Day 1</h3>
+          <p>There is no “watch 20 videos first” phase. Lesson 1 ends with a page you made. Small, yes — but yours, working, and explainable by you. Every lesson after that adds exactly one new idea to what you already built.</p>
+        </div>
+        <div class="fast-row">
+          <span class="fast-num">03</span>
+          <h3>No theory-only lessons</h3>
+          <p>A concept is only taught at the moment you need it to build the next thing. Variables arrive when your page needs to remember something — not in a lecture three weeks earlier. Ideas learned this way stick, because your hands learned them too.</p>
+        </div>
+        <div class="fast-row">
+          <span class="fast-num">04</span>
+          <h3>Milestones you can point at</h3>
+          <p>Progress here is not “finished the videos.” It's a list of working things with your name on them: a live page, a quiz, a tested app, a portfolio. If you can't show it and explain it, it doesn't count yet — that's the honesty rule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- BEGINNER WEEKS -->
+  <section id="beginner" aria-labelledby="beginner-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="beginner-h">The Beginner Fast Path, week by week</h2>
+        <p>Eight weeks, one stack, one build per lesson. Times assume roughly 1–2 focused hours a day — the path is fast because the steps are small and in the right order, not because the days are long.</p>
+      </div>
+
+      <div class="weeks">
+        <div class="week">
+          <div class="week-when"><strong>Week 1</strong><span>Days 1–7 · Foundations</span></div>
+          <div>
+            <h3>What code is — and your first page</h3>
+            <p>What a browser does, what HTML is (the words and structure of a page) and CSS (how it looks). No jargon without a plain-English translation. By the end of the week, your page is on the internet with your name on it.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A personal page, live online</strong><small>Milestone: “I made a website” — true, link and all, in week one.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 2</strong><span>Days 8–14 · Making it move</span></div>
+          <div>
+            <h3>JavaScript: pages that respond</h3>
+            <p>Buttons, clicks, and changing what's on screen. You'll meet variables (a labelled box that remembers a value) and functions (a named set of steps) — because your page needs them, right now.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A click-counter &amp; a colour-changer page</strong><small>Milestone: your page reacts to a person, not just sits there.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 3</strong><span>Days 15–21 · Real logic</span></div>
+          <div>
+            <h3>Choices, scores, and right answers</h3>
+            <p>If/else (the code choosing between paths), keeping score, and checking answers. This is the week a page becomes a small program with a brain.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A working quiz with a score</strong><small>Milestone: a game someone else can play and finish.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 4</strong><span>Days 22–28 · Data</span></div>
+          <div>
+            <h3>Lists of things, shown nicely</h3>
+            <p>Arrays (a list the code can hold) and loops (do this for every item). You'll take real data — prices, lessons, products — and turn it into pages automatically instead of typing each one by hand.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A small shop / menu page from data</strong><small>Milestone: change the data, the page rebuilds itself.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 5</strong><span>Days 29–35 · Forms &amp; saving</span></div>
+          <div>
+            <h3>Letting visitors do something</h3>
+            <p>Forms, validation (checking input before trusting it), and saving information so it survives a refresh. The difference between a page and a tool.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A sign-up / booking form that validates</strong><small>Milestone: your site collects and keeps real input, safely checked.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 6</strong><span>Days 36–42 · Testing</span></div>
+          <div>
+            <h3>Proving it works — QA basics</h3>
+            <p>How professionals check software: write down what should happen, test it, record what actually happened. You'll test your own quiz and form the way a QA engineer would — this skill is also a job on its own.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A QA checklist + bug report for your own app</strong><small>Milestone: you can prove your work works — and show the evidence.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 7</strong><span>Days 43–49 · Working with AI</span></div>
+          <div>
+            <h3>AI as your building partner</h3>
+            <p>The modern workflow this school is built on: you specify clearly → AI helps build → you check the result like a QA engineer → you fix and verify. You'll learn when to trust AI output and — more important — how to catch it when it's wrong.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>One new feature, AI-assisted and fully verified by you</strong><small>Milestone: you directed the build and can explain every part of it.</small></div>
+        </div>
+
+        <div class="week">
+          <div class="week-when"><strong>Week 8</strong><span>Days 50–56 · Ship it</span></div>
+          <div>
+            <h3>Your portfolio piece</h3>
+            <p>Combine everything into one finished project, test it end to end, write up what you built and what you learned, and publish it. This is the piece you show an employer, a client, or just yourself on a hard day.</p>
+          </div>
+          <div class="week-build"><span>You build</span><strong>A finished, tested, live project + write-up</strong><small>Milestone: a portfolio link that proves the whole path.</small></div>
+        </div>
+      </div>
+
+      <p style="margin-top:20px;color:var(--muted);font-size:15px;max-width:46em">After Week 8, beginners join the same road as everyone else: deeper JavaScript, testing with real tools, React, and the AI track below. The beginner path doesn't end — it merges.</p>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- LESSON ANATOMY -->
+  <section aria-labelledby="lesson-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="lesson-h">Every lesson has the same 3 parts</h2>
+        <p>No lesson is “just reading.” Each part opens with a <strong>“Watch this part”</strong> video at the top — watch it, read the part below it, or do both; the video and the text teach the same verified lesson. Each one is a concept in simple words, a thing you build with it, and a checklist to prove it works. The path now starts at the very beginning — here are Lessons 1, 2 and 3 in full, in order. Do them in order: each one builds on the page the last one made.</p>
+      </div>
+
+      <div class="how-box" aria-label="How lessons work">
+        <h3>How lessons work — tap a part, then watch or read it</h3>
+        <p>Scrolling moves you <em>between</em> lessons. Inside a lesson, you <strong>tap the big part buttons</strong> — they are real buttons, and each one opens a different part of the lesson. Every part opens with a <strong>“Watch this part”</strong> video at the top — press play to watch the part, or read the same part in the text below it.</p>
+        <div class="how-steps">
+          <div class="how-step"><span class="how-num">1</span><p><strong>Scroll down to a lesson</strong>Lessons 1, 2 and 3 are stacked on this page, in order.</p></div>
+          <div class="how-step"><span class="how-num">2</span><p><strong>Tap the 3 part buttons in order</strong>1 · The idea — watch or read it. 2 · Build it — make the thing. 3 · Check it works — prove it.</p></div>
+          <div class="how-step"><span class="how-num">3</span><p><strong>Use the big Next button</strong>Every part ends with a Next button that takes you to the next part — and, at the end, to the next lesson.</p></div>
+        </div>
+        <a class="btn btn-primary" href="#lesson-1">Start Lesson 1 ↓</a>
+      </div>
+
+      <div class="lesson-shell" id="lesson-1">
+        <div class="lesson-head">
+          <h3>Lesson 1 — “Your first page: code is instructions”</h3>
+          <p>Beginner Fast Path · Week 1 · About 30 minutes · You'll need: nothing yet — this is where everyone starts · Each part below is labelled — Phone OK or Computer needed</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Lesson 1 parts">
+          <button type="button" role="tab" aria-selected="true" data-tab="l1-concept" id="tab-l1-concept">1 · The idea, simply</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l1-build" id="tab-l1-build">2 · Build it</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l1-check" id="tab-l1-check">3 · Check it works</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-l1-concept" role="tabpanel" aria-labelledby="tab-l1-concept">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l1p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p1-video-poster.jpg" data-video-label="Video — Lesson 1, Part 1 — The idea, simply" aria-label="Play the video — Lesson 1, Part 1 — The idea, simply"><img class="video-poster" src="assets/peakademy-code-beginner-l1p1-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:28</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l1p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p1-video-poster.jpg" data-video-label="Video — Lesson 1, Part 1 — The idea, simply" aria-label="Watch on its own page, best for fullscreen — Lesson 1, Part 1 — The idea, simply"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>The idea, in plain words</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p><strong>Code is instructions written for a computer.</strong> That's it. Not magic, not maths — instructions, written carefully enough that a computer can follow them exactly, the same way every time.</p>
+          <p>When you open a web page, a program called a <strong>browser</strong> (Chrome, Safari, Firefox — the app you browse with) reads a file of instructions and turns it into the page you see. The language those instructions are written in, for the words and structure of a page, is called <strong>HTML</strong>. You don't need to remember the full name — just this: <em>HTML says what things are.</em> This is a heading. This is a paragraph. This is a button.</p>
+          <p>HTML does that with <strong>tags</strong> — short labels wrapped in angle brackets. Most tags come in pairs: an opening tag that says “a heading starts here,” and a closing tag — the same label with a slash — that says “it ends here.” The words between them are yours.</p>
+          <pre><code><span class="c-tag">&lt;h1&gt;</span>Hello, I'm learning<span class="c-tag">&lt;/h1&gt;</span>   <span class="c-com">&lt;!-- the biggest heading --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span>This page exists because I wrote it.<span class="c-tag">&lt;/p&gt;</span>   <span class="c-com">&lt;!-- a paragraph --&gt;</span></code></pre>
+          <p style="margin-top:12px">Read that code again slowly. <span class="mono">&lt;h1&gt;</span> doesn't <em>look</em> like anything — it <em>describes</em> something. The browser reads it and thinks: “show the words after this as a big, important heading.” In Part 2, you'll write exactly this kind of code — and watch a browser obey it.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-l1-build" role="tabpanel" aria-labelledby="tab-l1-build">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l1p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p2-video-poster.jpg" data-video-label="Video — Lesson 1, Part 2 — Build it" aria-label="Play the video — Lesson 1, Part 2 — Build it"><img class="video-poster" src="assets/peakademy-code-beginner-l1p2-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:51</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l1p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p2-video-poster.jpg" data-video-label="Video — Lesson 1, Part 2 — Build it" aria-label="Watch on its own page, best for fullscreen — Lesson 1, Part 2 — Build it"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Build: your first page, with your name on it</h4><span class="dev-pill dev-computer">Computer needed</span></div>
+          <p>You're going to make one complete, real web page: a heading with your name, and a few honest sentences underneath. Small — deliberately. This lesson has exactly one job: prove to yourself that <em>you write code, a browser turns it into a page.</em></p>
+          <ol class="steps">
+            <li><strong>Open the editor.</strong> On a computer, use the editor your setup points you to. Only have a phone? This is a Week 1 build, so you can use the small code editor inside this lesson — it exists for exactly this start.</li>
+            <li><strong>Type the page below.</strong> Type it, don't just copy-paste it — your fingers learning where the brackets go is part of the lesson. Replace the words in brackets with your own.</li>
+            <li><strong>Run it / preview it.</strong> Look at the result before you change anything else. That page on screen is your file, read by a browser.</li>
+            <li><strong>Make it yours.</strong> Change the “why I'm learning” sentence to one true sentence in your own words. If it still says the sample words, it isn't finished yet.</li>
+          </ol>
+          <pre><code><span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html&gt;</span>
+<span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;title&gt;</span>My first page<span class="c-tag">&lt;/title&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span>
+<span class="c-tag">&lt;body&gt;</span>
+  <span class="c-tag">&lt;h1&gt;</span>Hello, I'm [your name]<span class="c-tag">&lt;/h1&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>I'm learning to code by building — starting today.<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;h2&gt;</span>Why I'm learning<span class="c-tag">&lt;/h2&gt;</span>
+  <span class="c-tag">&lt;p&gt;</span>[Write one honest sentence here, in your own words.]<span class="c-tag">&lt;/p&gt;</span>
+<span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></code></pre>
+          <div class="editor" data-editor>
+            <div class="editor-head"><strong>The in-lesson editor</strong><span>Works on a phone — type your page here, then run it</span></div>
+            <label class="sr-only" for="ed-l1">Lesson 1 code editor</label>
+            <textarea id="ed-l1" spellcheck="false" rows="12">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My first page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, I'm [your name]&lt;/h1&gt;
+  &lt;p&gt;I'm learning to code by building — starting today.&lt;/p&gt;
+  &lt;h2&gt;Why I'm learning&lt;/h2&gt;
+  &lt;p&gt;[Write one honest sentence here, in your own words.]&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary" data-run>Run my page →</button>
+              <span class="editor-title" data-title-out></span>
+            </div>
+            <iframe data-preview title="Preview — the page your code makes" sandbox="allow-scripts"></iframe>
+          </div>
+          <p style="margin-top:12px">What each part is doing: <span class="mono">&lt;!DOCTYPE html&gt;</span> tells the browser “this is a web page.” <span class="mono">&lt;head&gt;</span> holds information <em>about</em> the page — here, its title, which appears on the browser tab. <span class="mono">&lt;body&gt;</span> holds everything the visitor actually sees. <span class="mono">&lt;h1&gt;</span> is the main heading, <span class="mono">&lt;h2&gt;</span> a smaller heading under it, <span class="mono">&lt;p&gt;</span> a paragraph.</p>
+          <p style="margin-top:12px">Stuck for more than 15 minutes? Check the famous beginner traps first: every opening tag on this page needs its closing tag, and the closing tag needs its slash (<span class="mono">&lt;/p&gt;</span>, not <span class="mono">&lt;p&gt;</span> again), and brackets are <span class="mono">&lt; &gt;</span> — not parentheses.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-l1-check" role="tabpanel" aria-labelledby="tab-l1-check">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l1p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p3-video-poster.jpg" data-video-label="Video — Lesson 1, Part 3 — Check it works" aria-label="Play the video — Lesson 1, Part 3 — Check it works"><img class="video-poster" src="assets/peakademy-code-beginner-l1p3-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:16</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l1p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l1p3-video-poster.jpg" data-video-label="Video — Lesson 1, Part 3 — Check it works" aria-label="Watch on its own page, best for fullscreen — Lesson 1, Part 3 — Check it works"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Check it like a QA engineer</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Don't trust that it worked — check that it worked, in order, and note the result of each. This is the same habit professionals use, starting from your very first page:</p>
+          <ul class="checklist">
+            <li><span class="check-box">✓</span><span>The page loads with no error, and the browser tab shows <strong>“My first page.”</strong></span></li>
+            <li><span class="check-box">✓</span><span>The biggest text on the page is a heading that shows <strong>your name</strong> — not “[your name]” and not the sample name.</span></li>
+            <li><span class="check-box"></span><span>Under “Why I'm learning” is <strong>one sentence in your own words</strong>. If it's still the sample sentence, go back to Part 2, step 4.</span></li>
+            <li><span class="check-box"></span><span>Change <strong>one word</strong> in your code, then reload the page. The change appears on screen — proof the browser is reading <em>your</em> file, not a picture of one.</span></li>
+            <li><span class="check-box"></span><span>In your own words, in the lesson notes: <strong>what does the &lt;h1&gt; tag tell the browser to do?</strong> If you can't say it in one sentence, re-read Part 1 — that's the system working, not you failing.</span></li>
+          </ul>
+          <p style="margin-top:12px">Passed all five? You have built a web page and proven it works. Keep this page open in your heart — Lesson 2 makes it look like <em>yours</em>, and Lesson 3 makes it remember things.</p>
+        </div>
+      </div>
+
+      <div class="lesson-shell" id="lesson-2">
+        <div class="lesson-head">
+          <h3>Lesson 2 — “Making it look right: CSS”</h3>
+          <p>Beginner Fast Path · Week 1 · About 35 minutes · You'll need: your Lesson 1 page · Each part below is labelled — Phone OK or Computer needed</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Lesson 2 parts">
+          <button type="button" role="tab" aria-selected="true" data-tab="l2-concept" id="tab-l2-concept">1 · The idea, simply</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l2-build" id="tab-l2-build">2 · Build it</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l2-check" id="tab-l2-check">3 · Check it works</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-l2-concept" role="tabpanel" aria-labelledby="tab-l2-concept">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l2p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p1-video-poster.jpg" data-video-label="Video — Lesson 2, Part 1 — The idea, simply" aria-label="Play the video — Lesson 2, Part 1 — The idea, simply"><img class="video-poster" src="assets/peakademy-code-beginner-l2p1-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:15</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l2p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p1-video-poster.jpg" data-video-label="Video — Lesson 2, Part 1 — The idea, simply" aria-label="Watch on its own page, best for fullscreen — Lesson 2, Part 1 — The idea, simply"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>The idea, in plain words</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Your Lesson 1 page works — but it looks like every other unstyled page on earth: black text, white background, browser's choice of everything. That's because HTML only says <em>what things are</em>. It never says how they should <em>look</em>.</p>
+          <p>How things look is a second language's job: <strong>CSS</strong>. A CSS rule has three parts, always in the same shape — <strong>what to change</strong> (the selector), <strong>what about it</strong> (the property), and <strong>change it to what</strong> (the value):</p>
+          <pre><code><span class="c-com">/* “Find every h1. Make its colour teal, and its size 36 pixels.” */</span>
+<span class="c-tag">h1</span> {
+  <span class="c-attr">color</span>: <span class="c-str">#0c6b58</span>;
+  <span class="c-attr">font-size</span>: <span class="c-num">36px</span>;
+}</code></pre>
+          <p style="margin-top:12px">Two details beginners trip on, so learn them now: end every line inside the braces with a semicolon (<span class="mono">;</span>), and make sure the braces (<span class="mono">{ }</span>) both appear — open <em>and</em> close. A semicolon missing <em>between</em> two lines makes the browser drop those lines with no error message, and a missing closing brace can swallow every rule after it — so when a rule “does nothing,” check these two first. In Part 2 you'll write rules like this for your own page, and the change will be visible the moment you reload.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-l2-build" role="tabpanel" aria-labelledby="tab-l2-build">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l2p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p2-video-poster.jpg" data-video-label="Video — Lesson 2, Part 2 — Build it" aria-label="Play the video — Lesson 2, Part 2 — Build it"><img class="video-poster" src="assets/peakademy-code-beginner-l2p2-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:51</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l2p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p2-video-poster.jpg" data-video-label="Video — Lesson 2, Part 2 — Build it" aria-label="Watch on its own page, best for fullscreen — Lesson 2, Part 2 — Build it"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Build: style your Lesson 1 page</h4><span class="dev-pill dev-computer">Computer needed</span></div>
+          <p>Same page, new skill: you'll add a <span class="mono">&lt;style&gt;</span> section to your Lesson 1 file — that's where a page keeps its CSS — and write four rules: one for the whole page, one for your main heading, one for the smaller heading, and one for paragraphs. Nothing else about the page changes.</p>
+          <ol class="steps">
+            <li><strong>Open your Lesson 1 file.</strong> Not a new file — this lesson is about changing how the page you already built looks.</li>
+            <li><strong>Add the <span class="mono">&lt;style&gt;</span> block</strong> below, inside <span class="mono">&lt;head&gt;</span>, under the <span class="mono">&lt;title&gt;</span> line.</li>
+            <li><strong>Reload the page.</strong> Compare it with how it looked before. Every difference you see is one of your rules working.</li>
+            <li><strong>Make one choice of your own:</strong> change the heading colour value to a colour you actually like. A page that looks like <em>you</em> chose it is the point of this lesson.</li>
+          </ol>
+          <pre><code><span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;title&gt;</span>My first page<span class="c-tag">&lt;/title&gt;</span>
+  <span class="c-tag">&lt;style&gt;</span>
+    <span class="c-tag">body</span> {
+      <span class="c-attr">background</span>: <span class="c-str">#f4f5f3</span>;
+      <span class="c-attr">font-family</span>: <span class="c-str">sans-serif</span>;
+      <span class="c-attr">margin</span>: <span class="c-num">40px</span>;
+    }
+    <span class="c-tag">h1</span> {
+      <span class="c-attr">color</span>: <span class="c-str">#0c6b58</span>;
+      <span class="c-attr">font-size</span>: <span class="c-num">36px</span>;
+    }
+    <span class="c-tag">h2</span> {
+      <span class="c-attr">color</span>: <span class="c-str">#131713</span>;
+      <span class="c-attr">margin-top</span>: <span class="c-num">32px</span>;
+    }
+    <span class="c-tag">p</span> {
+      <span class="c-attr">font-size</span>: <span class="c-num">18px</span>;
+      <span class="c-attr">line-height</span>: <span class="c-num">1.6</span>;
+    }
+  <span class="c-tag">&lt;/style&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span></code></pre>
+          <div class="editor" data-editor>
+            <div class="editor-head"><strong>The in-lesson editor</strong><span>Your Lesson 1 page is loaded — add the &lt;style&gt; block from step 2 inside &lt;head&gt;, then run it. Run again after every change</span></div>
+            <label class="sr-only" for="ed-l2">Lesson 2 code editor</label>
+            <textarea id="ed-l2" spellcheck="false" rows="12">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My first page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, I'm [your name]&lt;/h1&gt;
+  &lt;p&gt;I'm learning to code by building — starting today.&lt;/p&gt;
+  &lt;h2&gt;Why I'm learning&lt;/h2&gt;
+  &lt;p&gt;[Write one honest sentence here, in your own words.]&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary" data-run>Run my page →</button>
+              <span class="editor-title" data-title-out></span>
+            </div>
+            <iframe data-preview title="Preview — the page your code makes" sandbox="allow-scripts"></iframe>
+          </div>
+          <p style="margin-top:12px">What you just did, in plain words: <span class="mono">body</span> sets the page background, the letter style, and breathing room around the edges. <span class="mono">h1</span> gives your main heading its colour and size; <span class="mono">h2</span> gives the smaller heading its colour and extra space above it. <span class="mono">p</span> makes paragraphs bigger and spreads their lines out, so they're easier to read — the same reason this site's text isn't cramped.</p>
+          <p style="margin-top:12px">Only have a phone? Like Lesson 1, this is a Week 1 build, so the in-lesson editor works for it. Stuck for more than 15 minutes? Check the braces and semicolons from Part 1 first — in CSS, nine stuck moments out of ten are a missing <span class="mono">}</span> or <span class="mono">;</span>.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-l2-check" role="tabpanel" aria-labelledby="tab-l2-check">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l2p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p3-video-poster.jpg" data-video-label="Video — Lesson 2, Part 3 — Check it works" aria-label="Play the video — Lesson 2, Part 3 — Check it works"><img class="video-poster" src="assets/peakademy-code-beginner-l2p3-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:11</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l2p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l2p3-video-poster.jpg" data-video-label="Video — Lesson 2, Part 3 — Check it works" aria-label="Watch on its own page, best for fullscreen — Lesson 2, Part 3 — Check it works"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Check it like a QA engineer</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Run these in order. CSS fails quietly — no error message, just a page that looks unchanged — so checking is how you know a rule actually landed:</p>
+          <ul class="checklist">
+            <li><span class="check-box">✓</span><span>Reload the page: the background is <strong>no longer plain white</strong>, and the text sits in from the edges instead of touching them.</span></li>
+            <li><span class="check-box">✓</span><span>Your <strong>main heading is visibly larger and in your chosen colour</strong> — not the default black.</span></li>
+            <li><span class="check-box"></span><span>Paragraph text is <strong>bigger than before, with more space between its lines</strong>, and still easy to read against the background. If you can't read it comfortably, the colour choice fails — change it.</span></li>
+            <li><span class="check-box"></span><span>Change the <span class="mono">h1</span> colour value to a different colour and reload: <strong>only the main heading changes colour</strong> — the paragraphs don't. That's a selector doing exactly its job.</span></li>
+            <li><span class="check-box"></span><span>In your own words, in the lesson notes: <strong>what does HTML decide, and what does CSS decide?</strong> One sentence each. If you can say it, you're ready for Lesson 3 — where your page starts remembering things.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lesson-shell" id="lesson-3">
+        <div class="lesson-head">
+          <h3>Lesson 3 — “Remembering things: variables”</h3>
+          <p>Beginner Fast Path · Week 2 · About 40 minutes · You'll need: your Week 1 page, styled in Lesson 2 · Each part below is labelled — Phone OK or Computer needed</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Lesson 3 parts">
+          <button type="button" role="tab" aria-selected="true" data-tab="l3-concept" id="tab-l3-concept">1 · The idea, simply</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l3-build" id="tab-l3-build">2 · Build it</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="l3-check" id="tab-l3-check">3 · Check it works</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-l3-concept" role="tabpanel" aria-labelledby="tab-l3-concept">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l3p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p1-video-poster.jpg" data-video-label="Video — Lesson 3, Part 1 — The idea, simply" aria-label="Play the video — Lesson 3, Part 1 — The idea, simply"><img class="video-poster" src="assets/peakademy-code-beginner-l3p1-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">0:40</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l3p1-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p1-video-poster.jpg" data-video-label="Video — Lesson 3, Part 1 — The idea, simply" aria-label="Watch on its own page, best for fullscreen — Lesson 3, Part 1 — The idea, simply"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>The idea, in plain words</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Your page forgets everything the moment anything changes. A <strong>variable</strong> is a labelled box the code keeps nearby: you put a value in, give the box a name, and the code can look inside whenever it needs to.</p>
+          <p>Counting clicks? The count lives in a variable. A visitor's name? Variable. A quiz score? Variable. Almost everything you'll ever build starts with “what does my program need to remember?”</p>
+          <pre><code><span class="c-com">// A labelled box called "score", starting at 0</span>
+<span class="c-tag">let</span> score = <span class="c-num">0</span>;
+
+<span class="c-com">// Put 10 more points in the box</span>
+score = score + <span class="c-num">10</span>;   <span class="c-com">// score is now 10</span></code></pre>
+        </div>
+
+        <div class="tab-panel" id="panel-l3-build" role="tabpanel" aria-labelledby="tab-l3-build">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l3p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p2-video-poster.jpg" data-video-label="Video — Lesson 3, Part 2 — Build it" aria-label="Play the video — Lesson 3, Part 2 — Build it"><img class="video-poster" src="assets/peakademy-code-beginner-l3p2-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:48</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l3p2-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p2-video-poster.jpg" data-video-label="Video — Lesson 3, Part 2 — Build it" aria-label="Watch on its own page, best for fullscreen — Lesson 3, Part 2 — Build it"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Build: a score keeper for your page</h4><span class="dev-pill dev-computer">Computer needed</span></div>
+          <p>Add two buttons to the page you built in Lesson 1 and styled in Lesson 2 — “+10 points” and “Reset” — and a line that always shows the current score. The code comes in two pieces: the HTML (what the visitor sees) and the script (what remembers and updates). Every click must update both the box and what the visitor sees. That's the whole build; small on purpose, so the one new idea gets all your attention.</p>
+          <pre><code><span class="c-com">&lt;!-- Piece 1 — the HTML: the score line and the two buttons --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span>Score: <span class="c-tag">&lt;span</span> <span class="c-attr">id</span>=<span class="c-str">"score"</span><span class="c-tag">&gt;</span>0<span class="c-tag">&lt;/span&gt;&lt;/p&gt;</span>
+<span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-str">"addPoints()"</span><span class="c-tag">&gt;</span>+10 points<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-str">"resetScore()"</span><span class="c-tag">&gt;</span>Reset<span class="c-tag">&lt;/button&gt;</span></code></pre>
+          <pre style="margin-top:12px"><code><span class="c-com">// Piece 2 — the script: the box, and one function per button</span>
+<span class="c-tag">let</span> score = <span class="c-num">0</span>;
+
+<span class="c-tag">function</span> addPoints() {
+  score = score + <span class="c-num">10</span>;
+  document.getElementById(<span class="c-str">"score"</span>).textContent = score;
+}
+
+<span class="c-tag">function</span> resetScore() {
+  score = <span class="c-num">0</span>;
+  document.getElementById(<span class="c-str">"score"</span>).textContent = score;
+}</code></pre>
+          <div class="editor tall" data-editor>
+            <div class="editor-head"><strong>The in-lesson editor</strong><span>Your styled page is loaded — add Piece 1 in the body, and Piece 2 inside &lt;script&gt; tags just before &lt;/body&gt;, then run it and tap the buttons in the preview</span></div>
+            <label class="sr-only" for="ed-l3">Lesson 3 code editor</label>
+            <textarea id="ed-l3" spellcheck="false" rows="24">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My first page&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      background: #f4f5f3;
+      font-family: sans-serif;
+      margin: 40px;
+    }
+    h1 {
+      color: #0c6b58;
+      font-size: 36px;
+    }
+    h2 {
+      color: #131713;
+      margin-top: 32px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, I'm [your name]&lt;/h1&gt;
+  &lt;p&gt;I'm learning to code by building — starting today.&lt;/p&gt;
+  &lt;h2&gt;Why I'm learning&lt;/h2&gt;
+  &lt;p&gt;[Write one honest sentence here, in your own words.]&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary" data-run>Run my page →</button>
+              <span class="editor-title" data-title-out></span>
+            </div>
+            <iframe data-preview title="Preview — the page your code makes" sandbox="allow-scripts"></iframe>
+          </div>
+          <p style="margin-top:12px">Only have a phone? This is a Week 2 build, so you can also do it in the small code editor inside the lesson. From Week 3 on, the builds need a computer.</p>
+          <p style="margin-top:12px">Stuck for more than 15 minutes? Check this build's three famous traps first: the name in the button — <span class="mono">addPoints()</span> — must match the function's name letter for letter; the name inside <span class="mono">getElementById("score")</span> must match the span's <span class="mono">id</span> exactly; and Piece 2 only works inside <span class="mono">&lt;script&gt;</span> tags. A mismatch in any of the three fails quietly — the button just does nothing, and no message on the page tells you why.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-l3-check" role="tabpanel" aria-labelledby="tab-l3-check">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-beginner-l3p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p3-video-poster.jpg" data-video-label="Video — Lesson 3, Part 3 — Check it works" aria-label="Play the video — Lesson 3, Part 3 — Check it works"><img class="video-poster" src="assets/peakademy-code-beginner-l3p3-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">1:02</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-beginner-l3p3-video.mp4" data-video-poster="assets/peakademy-code-beginner-l3p3-video-poster.jpg" data-video-label="Video — Lesson 3, Part 3 — Check it works" aria-label="Watch on its own page, best for fullscreen — Lesson 3, Part 3 — Check it works"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Check it like a QA engineer</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>“It looks right” is not a check. Run these, in order, and note the result of each — this habit, started in Week 2, is literally a professional skill:</p>
+          <ul class="checklist">
+            <li><span class="check-box">✓</span><span>Page loads and the score shows <strong>0</strong> before any click.</span></li>
+            <li><span class="check-box">✓</span><span>Click “+10 points” once — score shows exactly <strong>10</strong>, not 1010 or 0.</span></li>
+            <li><span class="check-box"></span><span>Click it <strong>4 more times</strong> — 5 clicks in total since the page loaded — score shows <strong>50</strong>. (Counting is where hidden bugs live.)</span></li>
+            <li><span class="check-box"></span><span>Click “Reset” — score returns to <strong>0</strong>. Then refresh the page: it still shows <strong>0</strong>, because the box starts at 0 every time the page loads — nothing is saved between visits yet.</span></li>
+            <li><span class="check-box"></span><span>In your own words, in the lesson notes: <strong>where does the score live, and why?</strong> If you can't say it, redo Part 1 — no shame, that's the system working.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW EVERY LESSON IS VERIFIED -->
+  <section id="verified" aria-labelledby="verified-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="verified-h">How every lesson is verified</h2>
+        <p>This is a standing rule of the school, not a one-time check: <strong>no lesson counts as finished — and no learner is asked to study it — until it has passed the full QA loop below.</strong> If any step of the loop fails, the lesson is fixed and the whole loop runs again from the top.</p>
+      </div>
+      <div class="how-steps four">
+        <div class="how-step"><span class="how-num">1</span><p><strong>Checked against the source</strong>Every factual claim is compared with its official source — MDN for HTML, CSS and JavaScript, the official docs for every other tool. If the lesson and the source disagree, the source wins and the lesson is fixed.</p></div>
+        <div class="how-step"><span class="how-num">2</span><p><strong>All code executed</strong>Every piece of code in the lesson is actually run — never just read. Code that only <em>looks</em> right does not pass.</p></div>
+        <div class="how-step"><span class="how-num">3</span><p><strong>Every step run, in order</strong>The build and the Part 3 checklist are followed exactly as written, from zero, and each step's promised result is confirmed — not assumed.</p></div>
+        <div class="how-step"><span class="how-num">4</span><p><strong>Before you ever see it</strong>The loop runs before a lesson reaches learners, not after someone trips over an error. You study finished, tested lessons — never drafts.</p></div>
+      </div>
+      <div class="how-box" style="margin-top:26px">
+        <h3>The stuck rule — stuck means the lesson is wrong first</h3>
+        <p>If you're stuck on a step for more than about 15 minutes, the default assumption here is <strong>the lesson is wrong, not you</strong>. Stop, note the step, and report it — the lesson gets re-checked and re-run before you spend another minute on it. Every step also states what you should see when it works, so if you see something else, you know immediately — not three steps later.</p>
+        <p>All four lessons on this page — Beginner Lessons 1, 2 and 3, and Returner Stage 1 — have passed this loop, including a full re-check of every claim against its source. That re-check caught and fixed three small errors; the corrected lessons were then run again, end to end, and every checklist step passed.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- RETURNER PATH -->
+  <section id="returner" aria-labelledby="returner-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="returner-h">The Returner Path — the founder's own road</h2>
+        <p>This is the track the school's founder is walking in public, in this order, while running a working web studio. It's faster because it assumes the concepts once lived in your head — the job is rebuilding the understanding underneath them, not memorising syntax. Stage 1 is written in full below — the first complete Returner lesson — and the remaining stages stay as roadmap previews until each has been walked and verified.</p>
+      </div>
+
+      <div class="roadmap">
+        <article class="stage">
+          <div class="stage-num">STAGE 1 · SYSTEMS</div>
+          <h3>How software actually works</h3>
+          <p>Browser, server, database, files — who holds what, who talks to whom, and where things break. The mental model that makes every later topic easier, and makes “invisible” errors visible.</p>
+          <p class="build-line"><strong>Built with it:</strong> explaining a live social-app sample — screen, server, and database — in plain words anyone can follow.</p>
+          <p style="margin-top:12px"><a href="#returner-lesson-1" style="color:var(--indigo);font-weight:600">This stage is a full lesson now — start it below ↓</a></p>
+        </article>
+        <article class="stage">
+          <div class="stage-num">STAGE 2 · JAVASCRIPT, DEEP</div>
+          <h3>JavaScript as a working language</h3>
+          <p>Past the beginner builds: data, functions, async behaviour, and reading other people's code without fear. The goal is fluency, not flashcards.</p>
+          <p class="build-line"><strong>Built with it:</strong> the interactive engines behind live lesson and quiz sites.</p>
+        </article>
+        <article class="stage">
+          <div class="stage-num">STAGE 3 · TESTING — JEST</div>
+          <h3>Tests that guard your work</h3>
+          <p>Unit tests with Jest: write what should happen, let the machine check it every time. This is where building and QA stop being separate jobs.</p>
+          <p class="build-line"><strong>Built with it:</strong> a tested codebase where a change can't silently break an old feature.</p>
+        </article>
+        <article class="stage">
+          <div class="stage-num">STAGE 4 · REACT</div>
+          <h3>Building interfaces the modern way</h3>
+          <p>Components, state, and the way most hired web work is actually done today. Learned by rebuilding something already shipped, so the “why” is never abstract.</p>
+          <p class="build-line"><strong>Built with it:</strong> a studio site rebuilt in React, compared honestly against the original.</p>
+        </article>
+        <article class="stage">
+          <div class="stage-num">STAGE 5 · BACKEND</div>
+          <h3>The server side, for real</h3>
+          <p>APIs, databases, accounts, and saving data that isn't yours to lose. The stage that turns “websites” into “software.”</p>
+          <p class="build-line"><strong>Built with it:</strong> a small app with real sign-ups and saved data, hosted properly.</p>
+        </article>
+        <article class="stage">
+          <div class="stage-num">STAGE 6 · AUTOMATION + CI</div>
+          <h3>Playwright &amp; continuous checks</h3>
+          <p>Browser automation that clicks through your app like a tireless QA engineer, wired into CI so every change is checked before it ships. The hiring-ready finish line of the foundation track.</p>
+          <p class="build-line"><strong>Built with it:</strong> an automated test suite running on every change, with the reports to prove it.</p>
+        </article>
+      </div>
+
+      <p style="margin-top:20px;color:var(--muted);font-size:15px;max-width:48em">Alongside the stages runs the earning track: studio websites and QA audits for real clients, using the same specify → build → verify method taught here. Every delivery doubles as evidence for the next stage — a repo, a QA checklist, a case study.</p>
+
+      <div class="how-box returner" aria-label="About the Stage 1 lesson" style="margin-top:34px">
+        <h3>Stage 1 is now a full lesson — in the same format as the beginner lessons</h3>
+        <p>Three parts — <strong>1 · The idea</strong>, <strong>2 · Build it</strong>, <strong>3 · Check it works</strong> — opened with the same big tap buttons, and every part labelled <strong>Phone OK</strong> or <strong>Computer needed</strong>. The worked example is real: Yourname, the social app for foreigners in Japan being built alongside this school — account-gated Global and per-country chats, a feed, friends and DMs. Every part opens with a “Watch this part” video at the top — watch it, read the text below it, or do both. Stages 2–6 stay as roadmap previews until each one is walked and written.</p>
+        <a class="btn btn-indigo" href="#returner-lesson-1">Start Stage 1 ↓</a>
+      </div>
+
+      <div class="lesson-shell" id="returner-lesson-1" data-standalone data-finish-href="#returner" data-finish-text="Stage 1 complete — back to the Returner roadmap →">
+        <div class="lesson-head">
+          <h3>Returner Stage 1 — “How software actually works”</h3>
+          <p>Returner Path · Stage 1 · Systems · About 45 minutes · You'll need: a notes file you can keep — any notes app or text document · Each part below is labelled — Phone OK or Computer needed</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Returner Stage 1 parts">
+          <button type="button" role="tab" aria-selected="true" data-tab="r1-concept" id="tab-r1-concept">1 · The idea, simply</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="r1-build" id="tab-r1-build">2 · Build it</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="r1-check" id="tab-r1-check">3 · Check it works</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-r1-concept" role="tabpanel" aria-labelledby="tab-r1-concept">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s1p1-v3-animated.mp4" data-video-poster="assets/peakademy-code-returner-s1p1-v3-animated-poster.jpg" data-video-label="Video — Returner Stage 1, Part 1 — The idea, simply" aria-label="Play the video — Returner Stage 1, Part 1 — The idea, simply"><img class="video-poster" src="assets/peakademy-code-returner-s1p1-v3-animated-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">2:24</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s1p1-v3-animated.mp4" data-video-poster="assets/peakademy-code-returner-s1p1-v3-animated-poster.jpg" data-video-label="Video — Returner Stage 1, Part 1 — The idea, simply" aria-label="Watch on its own page, best for fullscreen — Returner Stage 1, Part 1 — The idea, simply"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>The idea: three parts, and the trips between them</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>You studied this once, years ago. This stage isn't about re-memorising it — it's about rebuilding it as a <strong>working mental model</strong> you can aim at any app, including your own, and immediately see how it works and where it can break. Almost every real program you'll ever build or test has the same three parts:</p>
+          <p><strong>1 · The screen (the client).</strong> The part that runs on the user's own device — the app or page on their phone or computer. It shows things and collects taps and typing. It is <em>not</em> where truth lives: close it, and whatever it was merely displaying is gone from it.</p>
+          <p><strong>2 · The server.</strong> A computer that is always on, waiting for requests from screens. It is the referee: it checks <em>who is asking</em>, checks <em>whether they're allowed</em>, applies the rules, and decides what happens. Nothing reaches storage except through the server — that's deliberate, so the rules are always applied.</p>
+          <p><strong>3 · Storage — the database and the files.</strong> The only part whose job is remembering. The <strong>database</strong> holds structured records: accounts, friendships, messages — things made of fields you can search and sort. <strong>File storage</strong> holds the bulky things themselves: photos and other files. The database keeps a record of each file and a reference to where it lives; the file itself does not go in the database.</p>
+          <p><strong>The worked example — Yourname.</strong> Yourname is a social app for foreigners in Japan: members sign in to an account, join a Global chat and chats for their own country, post to a feed, add friends, and send direct messages. In the three-part model: the <em>screen</em> is the app on a member's phone; the <em>server</em> is what checks that you're signed in and that your account belongs in the chat you're opening; <em>storage</em> is the database holding accounts, friendships and messages, plus file storage holding the photos members post.</p>
+          <p>Now watch one real action make the whole trip. A member posts a message in their country chat:</p>
+          <pre><code>Posting a message in a country chat — the trip it takes:
+
+<span class="c-num">1.</span> SCREEN  — you type the message and tap Send.
+<span class="c-num">2.</span> → the app sends a request over the internet →
+<span class="c-num">3.</span> SERVER  — checks: signed in? A member of this
+             chat? Is the message allowed?
+<span class="c-num">4.</span> → the server saves it →
+<span class="c-num">5.</span> STORAGE — the message is written into the database.
+<span class="c-num">6.</span> SERVER  → replies “saved” — and the message reaches
+             the screens of everyone else in the chat.</code></pre>
+          <p style="margin-top:12px">Why a returner starts here: <strong>when something breaks, this model tells you where to look.</strong> A message that never arrives is a different bug depending on where its trip stopped — it never left the screen, the server rejected it, or storage failed. Guessing is what people without the model do. Stages 3 and 6 of this path — tests and automation — are this same question (“which part, which trip?”) asked by machines, thousands of times. Learn to ask it yourself first.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-r1-build" role="tabpanel" aria-labelledby="tab-r1-build">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s1p2-video.mp4" data-video-poster="assets/peakademy-code-returner-s1p2-video-poster.jpg" data-video-label="Video — Returner Stage 1, Part 2 — Build it" aria-label="Play the video — Returner Stage 1, Part 2 — Build it"><img class="video-poster" src="assets/peakademy-code-returner-s1p2-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">2:20</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s1p2-video.mp4" data-video-poster="assets/peakademy-code-returner-s1p2-video-poster.jpg" data-video-label="Video — Returner Stage 1, Part 2 — Build it" aria-label="Watch on its own page, best for fullscreen — Returner Stage 1, Part 2 — Build it"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Build: trace one real action, end to end</h4><span class="dev-pill dev-computer">Computer needed</span></div>
+          <p>No code in this stage — the build is a <strong>systems trace</strong>: a written map of one action's full trip, in a notes file you keep. This is a real working document — engineers draw these before building a feature, and QA engineers use them to decide what to test. Yours is the artifact Stage 1 is judged by.</p>
+          <ol class="steps">
+            <li><strong>Copy the worked trace, in your own words.</strong> Using Part 1's example, write out the trip of posting a message in a Yourname country chat: what the screen sends, what the server checks, what gets saved and where, and what comes back. Don't skip the writing — being forced to explain it <em>is</em> the exercise.</li>
+            <li><strong>Trace a second action yourself:</strong> posting a photo to the Yourname feed. Same four questions. Decide carefully where the photo goes: the file itself belongs in file storage — the database keeps the post's record and a reference to the file.</li>
+            <li><strong>Mark every server check.</strong> Go through both traces and star each check the server makes — signed in? member of this chat? friends with this person? A missing check is a bug even when everything appears to work: it's how a non-member's message ends up saved in a members-only chat.</li>
+            <li><strong>Break it on paper.</strong> Under your traces, write three failure lines — one per part. If the connection dies mid-send, what does the user see? If the server rejects the request, what happens — and what must <em>not</em> be saved? If storage fails, why must the server not reply “saved”?</li>
+          </ol>
+          <p>One detail worth seeing concretely — this is the <em>shape</em> of what a screen actually sends the server when you tap Send (the exact fields vary from app to app):</p>
+          <pre><code>{
+  <span class="c-attr">"action"</span>: <span class="c-str">"send_message"</span>,
+  <span class="c-attr">"chat"</span>: <span class="c-str">"philippines"</span>,
+  <span class="c-attr">"text"</span>: <span class="c-str">"Hello everyone — first message here!"</span>,
+  <span class="c-attr">"sent_by"</span>: <span class="c-str">"your account"</span>
+}</code></pre>
+          <p style="margin-top:12px">Notice what is <em>not</em> in it: any direct line to the database. The screen never talks to storage — everything goes through the server, so the rules in step 3 of the trip are always applied. When you finish, you should have one page: two traces, every check starred, three failure lines. Keep it — Stage 3 turns traces like this into tests.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-r1-check" role="tabpanel" aria-labelledby="tab-r1-check">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s1p3-video.mp4" data-video-poster="assets/peakademy-code-returner-s1p3-video-poster.jpg" data-video-label="Video — Returner Stage 1, Part 3 — Check it works" aria-label="Play the video — Returner Stage 1, Part 3 — Check it works"><img class="video-poster" src="assets/peakademy-code-returner-s1p3-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">2:09</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s1p3-video.mp4" data-video-poster="assets/peakademy-code-returner-s1p3-video-poster.jpg" data-video-label="Video — Returner Stage 1, Part 3 — Check it works" aria-label="Watch on its own page, best for fullscreen — Returner Stage 1, Part 3 — Check it works"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Check it like a QA engineer</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Run these against the traces you wrote in Part 2, in order. A trace that can't pass these checks has a hole in the model — finding it here, on paper, is the cheapest bug you'll ever fix:</p>
+          <ul class="checklist">
+            <li><span class="check-box">✓</span><span>From memory, without looking: name the three parts and one job of each — <strong>the screen shows and collects, the server checks and decides, storage remembers.</strong> If one job is fuzzy, that's the part of Part 1 to re-read.</span></li>
+            <li><span class="check-box">✓</span><span>In your photo trace, the split is right: the <strong>photo file is in file storage</strong>, and only the post's <strong>record and reference</strong> are in the database. If your trace stores the file itself “in the database,” fix the trace.</span></li>
+            <li><span class="check-box"></span><span><strong>Checks before saves:</strong> in both traces, every server check is starred — and each check happens <em>before</em> anything is written to storage. A save that happens before its check is the classic bug this stage exists to catch.</span></li>
+            <li><span class="check-box"></span><span><strong>The refresh test:</strong> a member closes Yourname and reopens it tomorrow — the message is still in the chat. Your trace points at the exact step that makes that true: the write to storage in step 5. If you pointed at the screen or the server, re-read Part 1.</span></li>
+            <li><span class="check-box"></span><span><strong>Failure honesty:</strong> read your three failure lines. None of them claims success for something that was never saved — a “saved” reply for a message storage never wrote is the worst bug in this lesson's world. Then, in your own words in the notes: explain the whole trip of one chat message in three sentences a non-technical friend would follow. If a sentence needs “the app just…”, that's the gap — redo that part of Part 1, not yourself.</span></li>
+          </ul>
+          <p style="margin-top:12px">Passed all five? You hold the model the rest of this path stands on: Stage 2's JavaScript runs on the screen and the server, Stage 5 <em>is</em> the server and storage, and Stage 3's tests are these same checks, written as code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TRACK -->
+  <section id="ai" aria-label="AI industry track">
+    <div class="page-wrap">
+      <div class="ai-band">
+        <h2>The AI track — where this industry is actually going</h2>
+        <p>Software work is changing under everyone's feet. This track teaches the AI side of the job from direct, daily practice — not hype, and not fear. It's open to both paths once the basics are in place.</p>
+        <div class="ai-grid">
+          <div class="ai-item">
+            <span class="mono">MODULE A</span>
+            <h3>AI-assisted building, done properly</h3>
+            <p>Specifying clearly, directing an AI builder, and — the skill that separates professionals — verifying its output like a QA engineer instead of trusting it. Includes when <em>not</em> to use AI, and how to catch confident, wrong answers.</p>
+          </div>
+          <div class="ai-item">
+            <span class="mono">MODULE B</span>
+            <h3>Testing AI itself</h3>
+            <p>AI output evaluation and LLM testing: checking what a model says against sources, scoring quality, and finding the failure cases. A real, growing job category — and one this school's founder already does in production.</p>
+          </div>
+          <div class="ai-item">
+            <span class="mono">MODULE C</span>
+            <h3>How AI tools actually work</h3>
+            <p>What a large language model is (and isn't), what happens when you press “generate,” why it makes things up, and what that means for the products you'll build with it. Enough understanding to make good decisions — no maths degree required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF / PUBLIC PROGRESS -->
+  <section id="proof" aria-labelledby="proof-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="proof-h">The proof: if this road works for the founder, it works</h2>
+        <p>Most schools show you other people's success stories. This one makes a harder promise: <strong>the curriculum is exactly the road the founder is walking himself</strong> — same stages, same order, same checklists the lessons teach. His result is the school's test. This tracker is public, dated, and updated honestly — including while the answer is still “not yet.”</p>
+      </div>
+
+      <div class="proof-goal">
+        <div>
+          <span class="label">The goal this whole school points at</span>
+          <h3>Hired as a software engineer</h3>
+          <p>Not “course completed.” Not a certificate. A real engineering job, earned on the strength of the work logged below. Until that happens, this box says so — in public, where everyone can see it.</p>
+        </div>
+        <div class="goal-status">
+          <strong>NOT YET</strong>
+          <span>Status · Dec 2026: in progress</span>
+        </div>
+      </div>
+
+      <div class="tracker" aria-label="Founder progress tracker">
+        <div class="track-row">
+          <span class="track-when">DEC 2026</span>
+          <div>
+            <h3>First websites built and shipped</h3>
+            <p>Started making websites in December 2026 from near zero — the same starting point as Beginner Week 1. First pages live within the first week, exactly as the Beginner Fast Path promises.</p>
+          </div>
+          <span class="pill pill-done">DONE ✓</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">DEC 2026</span>
+          <div>
+            <h3>Five live Peakademy sites + a working studio</h3>
+            <p>Peakademy's learning sites are live, and Ahjin Studio builds sites and QA audits for real clients — the earning track running alongside the study track, as the Returner Path describes.</p>
+          </div>
+          <span class="pill pill-done">DONE ✓</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">DEC 2026</span>
+          <div>
+            <h3>QA in production, every day</h3>
+            <p>Production QA on live sites, structured audits, and AI output evaluation — the Week 6 and AI-track skills, already used as real work, not exercises.</p>
+          </div>
+          <span class="pill pill-done">DONE · ONGOING ✓</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">NOW</span>
+          <div>
+            <h3>Returner Stages 1–2: systems + JavaScript, deep</h3>
+            <p>Rebuilding the foundation properly — how software actually works, then JavaScript fluency. This is the stage currently being walked, and the lessons for it are written from inside it.</p>
+          </div>
+          <span class="pill pill-now">IN PROGRESS</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">IN TRAINING</span>
+          <div>
+            <h3>Returner Stages 3 &amp; 6: Jest testing · Playwright automation</h3>
+            <p>Testing tools are in active training now — named honestly as training, not mastery. They move to “done” only when there is a shipped suite and reports behind them.</p>
+          </div>
+          <span class="pill pill-now">IN PROGRESS</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">NEXT</span>
+          <div>
+            <h3>Returner Stages 4–5: React, then backend</h3>
+            <p>Interfaces the modern way, then the server side — APIs, databases, real accounts. Not started yet, and this tracker will not pretend otherwise.</p>
+          </div>
+          <span class="pill pill-next">NOT YET</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">ROADMAP PLAN</span>
+          <div>
+            <h3>Apply for engineering roles</h3>
+            <p>The plan puts applications at Months 9–12 of the dual-track roadmap — after the foundation is complete, with a portfolio, test suites, and client work as the evidence. An estimate, not a promise.</p>
+          </div>
+          <span class="pill pill-next">NOT YET</span>
+        </div>
+        <div class="track-row">
+          <span class="track-when">THE GOAL</span>
+          <div>
+            <h3>Hired as a software engineer</h3>
+            <p>When this row flips to DONE, it becomes the school's proof for every beginner on Week 1: the road on this page, walked in the open, led to the job. Until then, it stays exactly as you see it.</p>
+          </div>
+          <span class="pill pill-next">NOT YET</span>
+        </div>
+      </div>
+
+      <p class="proof-note"><strong>Why show the unfinished parts?</strong> Because a beginner deciding whether to trust this school deserves the real picture, not a highlight reel. Every “done” above has a live site or a checklist behind it. Every “not yet” is a promise about what this page will <em>not</em> claim early.</p>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- BUILD LOG -->
+  <section id="log" aria-labelledby="log-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="log-h">Learning in public: the build log</h2>
+        <p>This school only teaches what its founder has actually done and verified. The log is the receipt — real sites, shipped while learning, starting December 2026.</p>
+      </div>
+      <div class="log">
+        <div class="log-row">
+          <time>DEC 2026</time>
+          <div>
+            <h3>Started from a standing start</h3>
+            <p>First websites built in December 2026 — less than two weeks of website work by Dec 7 — alongside a finished chapter of factory work in Shizuoka. The CS degree was real; the practical skills had to be rebuilt from near zero. This school is that rebuild, documented.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <time>DEC 2026</time>
+          <div>
+            <h3>Five live learning sites under Peakademy</h3>
+            <p>Peakademy grew into a small family of real, live learning sites — including driving-theory study (Japan Drive Sensei) and Japanese phrases (Nihongo Buddy) — each one a lesson in building, QA, and shipping, learned by doing it.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <time>DEC 2026</time>
+          <div>
+            <h3>A studio that earns while the foundation is built</h3>
+            <p>Ahjin Studio — the founder's solo web studio — builds sites and runs QA audits for clients using the same specify → build → verify method taught in Week 7. Client work and study are the same hours, used twice.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <time>NEXT</time>
+          <div>
+            <h3>This school itself</h3>
+            <p>Peakademy Code is the next build on the log: the lessons get written as they're learned, the examples are the real projects, and the gaps stay visible until they're closed. When a lesson here says “tested,” there is a checklist behind it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-wrap"><hr class="rule"></div>
+
+  <!-- HONEST + FAQ -->
+  <section aria-labelledby="honest-h">
+    <div class="page-wrap">
+      <div class="section-head">
+        <h2 id="honest-h">What this school promises — and what it doesn't</h2>
+      </div>
+      <div class="honest">
+        <div>
+          <h3>We promise</h3>
+          <ul>
+            <li>Every lesson ends with something you built</li>
+            <li>Plain words first; jargon only after it's explained</li>
+            <li>Only skills the teacher has personally done and verified get taught as fact</li>
+            <li>Your progress is measured in working things, not hours watched</li>
+          </ul>
+        </div>
+        <div>
+          <h3>We don't promise</h3>
+          <ul>
+            <li>A job by a date — no honest school can</li>
+            <li>That fast means easy — the steps are small, the work is still yours</li>
+            <li>Senior expertise from a teacher who is openly mid-journey</li>
+            <li>Certificates that claim more than your portfolio shows</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:28px">
+        <details class="faq">
+          <summary>I've never written a line of code. Is the Beginner Fast Path really for me?</summary>
+          <p>Yes — it was designed for exactly that starting point. Lesson 1 assumes you have never seen code and explains what it is in plain words. If you can use a web browser and type, you can start. The “fast” part is the order of the steps and the lack of filler, not any talent requirement.</p>
+        </details>
+        <details class="faq">
+          <summary>How is this different from a normal online course?</summary>
+          <p>Three ways: you build from Day 1 instead of watching first; every lesson includes the QA checklist a professional would use to verify the work; and the teacher is learning in public on the same road, with the build log to prove what's real.</p>
+        </details>
+        <details class="faq">
+          <summary>I studied programming years ago. Should I still start at Week 1?</summary>
+          <p>Probably not — take the Returner Path. It skips the “what is code” stage and goes straight to rebuilding the systems understanding underneath: how software works, then JavaScript, testing, React, backend, and automation. You can borrow any beginner lesson whenever a gap shows up.</p>
+        </details>
+        <details class="faq">
+          <summary>Why is there an AI track in a coding school?</summary>
+          <p>Because the job now includes AI: building with it, testing it, and knowing what it actually does. The founder's own daily work — AI-assisted building and AI output evaluation — is some of the most employable experience on the log, so the school teaches it openly instead of pretending the industry hasn't changed.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I do the course on my phone?</summary>
+          <p>Partly — and the site tells you exactly which parts, before you start each one. Watching or reading Part 1 of every lesson — each part opens with its video — is made for phones. The build exercises need a computer: Weeks 1–2 include a small editor inside the lesson, so a phone can carry you that far, but from Week 3 on you'll need any basic laptop. It does not need to be expensive.</p>
+        </details>
+        <details class="faq">
+          <summary>Is Peakademy Code live yet?</summary>
+          <p>This page is the sample homepage for code.peakademy.com, shown for approval first — the Peakademy way. Nothing goes live until it has been seen, checked, and approved.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="page-wrap final-cta">
+    <h2>Your first page could be live this week.</h2>
+    <p>Not “someday, after the course.” This week — a real page, with your name on it, that you can explain line by line. That's how this school starts, for a total beginner and a returning graduate alike: by building.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#beginner">Start the Beginner Fast Path</a>
+      <a class="btn btn-secondary" href="#returner">See the Returner Path</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="page-wrap footer-inner">
+    <span><strong style="color:var(--ink)">Peakademy Code</strong> · code.peakademy.com · A Peakademy school — learn by building.</span>
+    <span class="footer-links">
+      <a href="#start">Start here</a>
+      <a href="#beginner">Beginner path</a>
+      <a href="#ai">AI track</a>
+      <a href="#proof">Proof</a>
+      <a href="#log">Build log</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Standalone video stage: filled by script, holds ONLY a back bar and
+     one video while open — everything else on the page is hidden, so the
+     phone's native fullscreen works on a nearly empty page. -->
+<div id="video-stage" hidden role="dialog" aria-modal="true" aria-label="Video on its own page">
+  <div class="stage-bar">
+    <button type="button" class="stage-close" id="stage-close">← Back to the lesson</button>
+    <span class="stage-title" id="stage-title"></span>
+  </div>
+  <div class="stage-video-wrap" id="stage-slot"></div>
+  <p class="stage-alt">Still stuck in fullscreen? <a id="stage-file-link" href="#" target="_blank" rel="noopener">Open the video file itself</a> and let your phone's own player handle it.</p>
+</div>
+
+<script>
+(function(){
+  // Hero preview demo — the same three ideas as Lessons 1–3.
+  var title = document.getElementById('previewTitle');
+  var text = document.getElementById('previewText');
+  var cheers = [
+    "And it responded — that's JavaScript.",
+    "You just ran a function. Lesson 3 teaches you to write one.",
+    "Still working. Good code does that."
+  ];
+  var n = 0;
+  var colours = ['#0c6b58','#2f3a8a','#92400e','#131713'];
+  var c = 0;
+  document.getElementById('btnCheer').addEventListener('click', function(){
+    text.textContent = cheers[n % cheers.length]; n++;
+  });
+  document.getElementById('btnColour').addEventListener('click', function(){
+    c = (c + 1) % colours.length;
+    title.style.color = colours[c];
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    title.style.color = '';
+    title.textContent = "Hello, I'm learning";
+    text.textContent = 'This page exists because I wrote it.';
+    n = 0; c = 0;
+  });
+
+  // Lesson tabs — scoped per lesson, so Lessons 1, 2 and 3 switch independently.
+  // Every panel also gets big Back / Next buttons, so the tap-through flow
+  // never depends on spotting the part buttons at the top.
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shells = Array.prototype.slice.call(document.querySelectorAll('.lesson-shell'));
+  shells.forEach(function(shell, shellIdx){
+    var tabs = Array.prototype.slice.call(shell.querySelectorAll('.tabs [role="tab"]'));
+    var panels = tabs.map(function(t){ return document.getElementById('panel-' + t.getAttribute('data-tab')); });
+
+    function activate(idx, scroll){
+      // Leaving a part stops its video — no voices talking over each other.
+      shell.querySelectorAll('video').forEach(function(v){ v.pause(); });
+      tabs.forEach(function(t, i){
+        t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        if (panels[i]) panels[i].classList.toggle('active', i === idx);
+      });
+      if (scroll) shell.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+    }
+
+    tabs.forEach(function(tab, i){
+      tab.addEventListener('click', function(){ activate(i, false); });
+    });
+
+    panels.forEach(function(panel, i){
+      if (!panel) return;
+      var nav = document.createElement('div');
+      nav.className = 'panel-nav';
+      if (i > 0){
+        var back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'btn btn-secondary';
+        back.textContent = '← Back: ' + tabs[i - 1].textContent;
+        back.addEventListener('click', function(){ activate(i - 1, true); });
+        nav.appendChild(back);
+      }
+      if (i < tabs.length - 1){
+        var next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn btn-primary';
+        next.textContent = 'Next: ' + tabs[i + 1].textContent + ' →';
+        next.addEventListener('click', function(){ activate(i + 1, true); });
+        nav.appendChild(next);
+      } else {
+        var link = document.createElement('a');
+        link.className = 'btn btn-primary';
+        var finishHref = shell.getAttribute('data-finish-href');
+        var nextShell = null;
+        for (var s = shellIdx + 1; s < shells.length; s++){
+          if (!shells[s].hasAttribute('data-standalone')){ nextShell = shells[s]; break; }
+        }
+        if (finishHref){
+          link.href = finishHref;
+          link.textContent = shell.getAttribute('data-finish-text') || 'Lesson complete →';
+        } else if (nextShell){
+          link.href = '#' + nextShell.id;
+          link.textContent = 'Lesson complete — go to the next lesson →';
+        } else {
+          link.href = '#proof';
+          link.textContent = 'Lessons 1–3 complete — see the proof tracker →';
+        }
+        nav.appendChild(link);
+      }
+      panel.appendChild(nav);
+    });
+  });
+
+  // Lesson videos — tap-to-load. At rest the page holds no <video> element
+  // at all: each player starts as a still poster with a play button, and the
+  // real video is created only when tapped. Twelve live players were
+  // overloading phone webviews — entering fullscreen could freeze the whole
+  // page. Now exactly one video exists at a time: starting a new one first
+  // puts any other player back to its poster.
+  function restoreFacade(holder){
+    var v = holder.querySelector('video');
+    if (!v || !holder._facadeBtn) return;
+    try { v.pause(); } catch(e){}
+    v.removeAttribute('src');
+    v.load();
+    holder.replaceChild(holder._facadeBtn, v);
+  }
+  document.querySelectorAll('.video-facade').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var holder = btn.parentNode;
+      if (!holder || !holder.classList.contains('lesson-video')) return;
+      document.querySelectorAll('.lesson-video').forEach(function(other){
+        if (other !== holder) restoreFacade(other);
+      });
+      holder._facadeBtn = btn;
+      var v = document.createElement('video');
+      v.controls = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'auto');
+      v.setAttribute('poster', btn.getAttribute('data-video-poster'));
+      v.setAttribute('aria-label', btn.getAttribute('data-video-label'));
+      v.setAttribute('src', btn.getAttribute('data-video-src'));
+      holder.replaceChild(v, btn);
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    });
+  });
+
+  // "Watch on its own page" — the fullscreen-safe path. Even with
+  // tap-to-load posters, tapping the native fullscreen button could still
+  // freeze the whole site in the phone app's webview: the webview's own
+  // fullscreen handling struggles with a video buried in a long, heavy
+  // page, and page code cannot fix that path from inside the page. So
+  // this button swaps the entire page for the bare #video-stage: any
+  // inline player is put back to its poster, body.stage-open hides every
+  // other element, and the stage holds only the back bar and this one
+  // video — fullscreen then runs on a nearly empty page. Closing removes
+  // the video completely and restores the page and the exact scroll
+  // position the learner left.
+  var stage = document.getElementById('video-stage');
+  var stageSlot = document.getElementById('stage-slot');
+  var stageTitle = document.getElementById('stage-title');
+  var stageFileLink = document.getElementById('stage-file-link');
+  var stageCloseBtn = document.getElementById('stage-close');
+  var stageScrollY = 0;
+  var stageOpener = null;
+
+  function openStage(btn){
+    document.querySelectorAll('.lesson-video').forEach(restoreFacade);
+    stageScrollY = window.scrollY || window.pageYOffset || 0;
+    stageOpener = btn;
+    var label = btn.getAttribute('data-video-label') || '';
+    stageTitle.textContent = label.replace(/^Video — /, '');
+    stageFileLink.setAttribute('href', btn.getAttribute('data-video-src'));
+    var v = document.createElement('video');
+    v.controls = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('preload', 'auto');
+    v.setAttribute('poster', btn.getAttribute('data-video-poster'));
+    v.setAttribute('aria-label', label);
+    v.setAttribute('src', btn.getAttribute('data-video-src'));
+    stageSlot.appendChild(v);
+    stage.hidden = false;
+    document.body.classList.add('stage-open');
+    window.scrollTo(0, 0);
+    var p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(function(){});
+    stageCloseBtn.focus();
+  }
+  function closeStage(){
+    var v = stageSlot.querySelector('video');
+    if (v){
+      try { v.pause(); } catch(e){}
+      v.removeAttribute('src');
+      v.load();
+      stageSlot.removeChild(v);
+    }
+    stage.hidden = true;
+    document.body.classList.remove('stage-open');
+    window.scrollTo(0, stageScrollY);
+    // Repeat on the next frame: while the stage was open the page was
+    // collapsed to almost nothing, and some webviews clamp an immediate
+    // scrollTo before the full page height is back.
+    if (window.requestAnimationFrame){
+      window.requestAnimationFrame(function(){ window.scrollTo(0, stageScrollY); });
+    }
+    if (stageOpener){
+      // scrollIntoView as well as scrollTo: it reaches the learner's place
+      // even when the page is framed inside another scroller (an app
+      // webview, an embed), where the window itself never scrolls.
+      if (stageOpener.scrollIntoView) stageOpener.scrollIntoView({block:'center', behavior:'auto'});
+      if (stageOpener.focus) stageOpener.focus({preventScroll:true});
+    }
+    stageOpener = null;
+  }
+  document.querySelectorAll('.video-open-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ openStage(btn); });
+  });
+  stageCloseBtn.addEventListener('click', closeStage);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Escape' || e.key === 'Esc') && !stage.hidden) closeStage();
+  });
+
+  // In-lesson editors (Lessons 1–3) — type code, run it, see the page it
+  // makes, right inside the lesson. This is the Weeks 1–2 phone bridge.
+  document.querySelectorAll('[data-editor]').forEach(function(ed){
+    var ta = ed.querySelector('textarea');
+    var frame = ed.querySelector('iframe');
+    var titleOut = ed.querySelector('[data-title-out]');
+    ed.querySelector('[data-run]').addEventListener('click', function(){
+      frame.srcdoc = ta.value;
+      frame.classList.add('on');
+      var m = ta.value.match(/<title>([^<]*)<\/title>/i);
+      if (titleOut) titleOut.textContent = m ? 'Browser tab title: “' + m[1].trim() + '”' : '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
