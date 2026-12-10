@@ -1165,7 +1165,7 @@ score = score + <span class="c-num">10</span>;   <span class="c-com">// score is
       <div class="how-box" style="margin-top:26px">
         <h3>The stuck rule — stuck means the lesson is wrong first</h3>
         <p>If you're stuck on a step for more than about 15 minutes, the default assumption here is <strong>the lesson is wrong, not you</strong>. Stop, note the step, and report it — the lesson gets re-checked and re-run before you spend another minute on it. Every step also states what you should see when it works, so if you see something else, you know immediately — not three steps later.</p>
-        <p>All four lessons on this page — Beginner Lessons 1, 2 and 3, and Returner Stage 1 — have passed this loop, including a full re-check of every claim against its source. That re-check caught and fixed three small errors; the corrected lessons were then run again, end to end, and every checklist step passed.</p>
+        <p>Beginner Lessons 1, 2 and 3, and Returner Stages 1 and 2 have passed this loop, including a full re-check of every claim against its source. That re-check caught and fixed three small errors in the earlier lessons; the corrected lessons were then run again, end to end, and every checklist step passed. Stage 2's loop needed no corrections — every claim matched its source, and the quiz, its editor and all five of its checklist steps were executed and confirmed exactly as written.</p>
       </div>
     </div>
   </section>
@@ -1177,7 +1177,7 @@ score = score + <span class="c-num">10</span>;   <span class="c-com">// score is
     <div class="page-wrap">
       <div class="section-head">
         <h2 id="returner-h">The Returner Path — the founder's own road</h2>
-        <p>This is the track the school's founder is walking in public, in this order, while running a working web studio. It's faster because it assumes the concepts once lived in your head — the job is rebuilding the understanding underneath them, not memorising syntax. Stage 1 is written in full below — the first complete Returner lesson — and the remaining stages stay as roadmap previews until each has been walked and verified.</p>
+        <p>This is the track the school's founder is walking in public, in this order, while running a working web studio. It's faster because it assumes the concepts once lived in your head — the job is rebuilding the understanding underneath them, not memorising syntax. Stages 1 and 2 are written in full below — complete Returner lessons — and Stages 3–6 stay as roadmap previews until each has been walked and verified.</p>
       </div>
 
       <div class="roadmap">
@@ -1191,8 +1191,9 @@ score = score + <span class="c-num">10</span>;   <span class="c-com">// score is
         <article class="stage">
           <div class="stage-num">STAGE 2 · JAVASCRIPT, DEEP</div>
           <h3>JavaScript as a working language</h3>
-          <p>Past the beginner builds: data, functions, async behaviour, and reading other people's code without fear. The goal is fluency, not flashcards.</p>
-          <p class="build-line"><strong>Built with it:</strong> the interactive engines behind live lesson and quiz sites.</p>
+          <p>Past the beginner builds: data held in arrays and objects, functions as reusable tools, decisions and loops doing real work, and events from the page — combined into one working program. The goal is fluency, not flashcards.</p>
+          <p class="build-line"><strong>Built with it:</strong> a working 3-question quiz — questions stored as data, one question at a time, instant right/wrong feedback, a running score, an end screen and a restart.</p>
+          <p style="margin-top:12px"><a href="#returner-lesson-2" style="color:var(--indigo);font-weight:600">This stage is a full lesson now — start it below ↓</a></p>
         </article>
         <article class="stage">
           <div class="stage-num">STAGE 3 · TESTING — JEST</div>
@@ -1222,10 +1223,11 @@ score = score + <span class="c-num">10</span>;   <span class="c-com">// score is
 
       <p style="margin-top:20px;color:var(--muted);font-size:15px;max-width:48em">Alongside the stages runs the earning track: studio websites and QA audits for real clients, using the same specify → build → verify method taught here. Every delivery doubles as evidence for the next stage — a repo, a QA checklist, a case study.</p>
 
-      <div class="how-box returner" aria-label="About the Stage 1 lesson" style="margin-top:34px">
-        <h3>Stage 1 is now a full lesson — in the same format as the beginner lessons</h3>
-        <p>Three parts — <strong>1 · The idea</strong>, <strong>2 · Build it</strong>, <strong>3 · Check it works</strong> — opened with the same big tap buttons, and every part labelled <strong>Phone OK</strong> or <strong>Computer needed</strong>. The worked example is real: Yourname, the social app for foreigners in Japan being built alongside this school — account-gated Global and per-country chats, a feed, friends and DMs. Every part opens with a “Watch this part” video at the top — watch it, read the text below it, or do both. Stages 2–6 stay as roadmap previews until each one is walked and written.</p>
+      <div class="how-box returner" aria-label="About the Returner lessons" style="margin-top:34px">
+        <h3>Stages 1 and 2 are now full lessons — in the same format as the beginner lessons</h3>
+        <p>Three parts each — <strong>1 · The idea</strong>, <strong>2 · Build it</strong>, <strong>3 · Check it works</strong> — opened with the same big tap buttons, and every part labelled <strong>Phone OK</strong> or <strong>Computer needed</strong>. Stage 1's worked example is real: Yourname, the social app for foreigners in Japan being built alongside this school — account-gated Global and per-country chats, a feed, friends and DMs. Every part of Stage 1 opens with a “Watch this part” video at the top — watch it, read the text below it, or do both. Stage 2 builds a working 3-question quiz in JavaScript, with an in-lesson editor in Part 2 so you can run the code as you go. Stages 3–6 stay as roadmap previews until each one is walked and written.</p>
         <a class="btn btn-indigo" href="#returner-lesson-1">Start Stage 1 ↓</a>
+        <a class="btn btn-indigo" href="#returner-lesson-2" style="margin-left:10px">Start Stage 2 ↓</a>
       </div>
 
       <div class="lesson-shell" id="returner-lesson-1" data-standalone data-finish-href="#returner" data-finish-text="Stage 1 complete — back to the Returner roadmap →">
@@ -1305,6 +1307,338 @@ score = score + <span class="c-num">10</span>;   <span class="c-com">// score is
             <li><span class="check-box"></span><span><strong>Failure honesty:</strong> read your three failure lines. None of them claims success for something that was never saved — a “saved” reply for a message storage never wrote is the worst bug in this lesson's world. Then, in your own words in the notes: explain the whole trip of one chat message in three sentences a non-technical friend would follow. If a sentence needs “the app just…”, that's the gap — redo that part of Part 1, not yourself.</span></li>
           </ul>
           <p style="margin-top:12px">Passed all five? You hold the model the rest of this path stands on: Stage 2's JavaScript runs on the screen and the server, Stage 5 <em>is</em> the server and storage, and Stage 3's tests are these same checks, written as code.</p>
+        </div>
+      </div>
+      <div class="lesson-shell" id="returner-lesson-2" data-standalone data-finish-href="#returner" data-finish-text="Stage 2 complete — back to the Returner roadmap →">
+        <div class="lesson-head">
+          <h3>Returner Stage 2 — “JavaScript as a working language”</h3>
+          <p>Returner Path · Stage 2 · JavaScript · About 60 minutes · You'll need: nothing new — the build runs in the editor inside Part 2, or in any text editor and browser · Each part below is labelled — Phone OK or Computer needed</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Returner Stage 2 parts">
+          <button type="button" role="tab" aria-selected="true" data-tab="r2-concept" id="tab-r2-concept">1 · The idea, simply</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="r2-build" id="tab-r2-build">2 · Build it</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="r2-check" id="tab-r2-check">3 · Check it works</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-r2-concept" role="tabpanel" aria-labelledby="tab-r2-concept">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s2p1-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p1-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 1 — The idea, simply" aria-label="Play the video — Returner Stage 2, Part 1 — The idea, simply"><img class="video-poster" src="assets/peakademy-code-returner-s2p1-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">4:19</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s2p1-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p1-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 1 — The idea, simply" aria-label="Watch on its own page, best for fullscreen — Returner Stage 2, Part 1 — The idea, simply"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>The idea: one small program, four working pieces</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Stage 1 gave you the map: the screen, the server, the storage, and the trips between them. This stage is about the language that runs on the screen — JavaScript. It is also the language the tests in Stage 3 and the automation in Stage 6 are written in, which is why this path puts it second: everything after this stage is written in it.</p>
+          <p>You already own the atoms — a variable is a labelled box that remembers a value, a function is a named set of steps. If either feels fuzzy, Beginner Lessons 2 and 3 are the refresher; this stage doesn't re-teach them from zero. Here they stop being exercises and become <strong>working tools</strong>, combined into one real program. That program is the running example for the whole stage: <strong>a mini quiz</strong> — three questions, shown one at a time; click an answer and you get instant right/wrong feedback and a running score; at the end, a final-score screen and a restart. Four pieces make it work:</p>
+          <p><strong>1 · Data, held in arrays and objects.</strong> An <strong>array</strong> is an ordered list of values. An <strong>object</strong> is a set of named fields. Real programs nest them — and the quiz's entire content is one array of objects, where each object is one question:</p>
+          <pre><code><span class="c-com">// The quiz's content is data: an array of objects.
+// Each object is one question, in the same shape.</span>
+<span class="c-tag">const</span> questions = [
+  {
+    question: <span class="c-str">"In the quiz code, where do the questions live?"</span>,
+    answers: [<span class="c-str">"In an array of objects"</span>, <span class="c-str">"In the page's title"</span>, <span class="c-str">"In a CSS rule"</span>],
+    correct: <span class="c-num">0</span>
+  },
+  <span class="c-com">// …two more objects, exactly the same shape</span>
+];</code></pre>
+          <p style="margin-top:12px">Two things to see in that shape. First, the content and the logic are <strong>separate</strong>: changing the quiz means editing this data — adding a fourth question is adding one more object, and no other code changes. Second, <span class="mono">correct</span> is a <strong>number</strong> — the position of the right answer in the <span class="mono">answers</span> list, counting from 0. Storing the position instead of the answer text means the wording can be edited later without breaking the check.</p>
+          <p><strong>2 · Functions as reusable tools.</strong> The quiz needs a handful of functions, each with exactly one job: <span class="mono">showQuestion()</span> draws the current question, <span class="mono">chooseAnswer(index)</span> judges a click, <span class="mono">nextStep()</span> advances, <span class="mono">restart()</span> resets. Notice <span class="mono">chooseAnswer</span> takes an <strong>input</strong> — the position of the answer that was clicked. That one input is what makes a single function able to judge every answer to every question, instead of the judging code being copied onto every button.</p>
+          <p><strong>3 · Decisions and loops doing real work.</strong> The <span class="mono">if</span> in <span class="mono">chooseAnswer</span> is the quiz's brain: <em>if</em> the clicked position equals the correct position, the score goes up and the feedback says so; <em>else</em>, the feedback names the right answer. And a <strong>loop</strong> builds the answer buttons: the code that makes a button is written once, and the loop runs it once per answer — so the data decides whether a question gets two buttons or five, and the code never changes.</p>
+          <p><strong>4 · Events from the page.</strong> A web program doesn't run top to bottom and finish. After setting itself up, it <strong>waits</strong>. <span class="mono">addEventListener("click", …)</span> attaches a function to an event; when a visitor clicks, the browser calls that function. This is where Stage 1's model meets the language: the click is the moment the user's action enters your code.</p>
+          <p>Underneath all four pieces sit two plain variables — <span class="mono">current</span> (which question we're on) and <span class="mono">score</span> — and together they are the quiz's whole memory. They live exactly as long as the page is open: refresh the page and both start again from 0, because nothing is saved. Saving things so they survive is server-and-storage work — that's Stage 5, and now you can say precisely why. One naming detail used throughout the code: <span class="mono">const</span> marks a name that will not be reassigned (the questions, the element handles), and <span class="mono">let</span> marks one that will change (<span class="mono">current</span>, <span class="mono">score</span>).</p>
+          <p>Now follow one click through the whole machine — the same “trace the trip” habit from Stage 1, this time inside a single page:</p>
+          <pre><code>One click, followed through the code:
+
+<span class="c-num">1.</span> CLICK    — the visitor taps the answer “In an array of objects”.
+<span class="c-num">2.</span> EVENT    — the click listener on that button fires and calls
+              chooseAnswer(0). 0 is that answer's position in the list.
+<span class="c-num">3.</span> DECISION — if (index === q.correct): 0 === 0 — true.
+<span class="c-num">4.</span> UPDATE   — score goes up by 1, the feedback line is set to
+              “Correct!”, and the score line is redrawn.
+<span class="c-num">5.</span> WAIT     — the code stops and waits again. Nothing runs until
+              the next event: a click on “Next question”.</code></pre>
+          <p style="margin-top:12px">If you can follow that trace, you can read most small programs: find the data, find the functions, find what event calls them. Part 2 builds exactly this quiz, piece by piece.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-r2-build" role="tabpanel" aria-labelledby="tab-r2-build">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s2p2-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p2-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 2 — Build it" aria-label="Play the video — Returner Stage 2, Part 2 — Build it"><img class="video-poster" src="assets/peakademy-code-returner-s2p2-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">4:32</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s2p2-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p2-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 2 — Build it" aria-label="Watch on its own page, best for fullscreen — Returner Stage 2, Part 2 — Build it"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Build: a working 3-question quiz</h4><span class="dev-pill dev-computer">Computer needed</span></div>
+          <p>Build the quiz from Part 1, in three pieces: the HTML elements the script will look up, the script's data and state, and the functions that do the work. The code is short enough to type by hand — typing it is part of the learning — and the complete page is also loaded in the in-lesson editor at the bottom, so you can run it first, play it, and compare it against what you typed.</p>
+          <ol class="steps">
+            <li><strong>Start the page and add Piece 1</strong> — the style in the <span class="mono">&lt;head&gt;</span>, and the elements in the <span class="mono">&lt;body&gt;</span>. Every element the script needs has an <span class="mono">id</span>; those ids are a contract the script depends on. Two elements start with the <span class="mono">hidden</span> attribute — the Next button and the end screen — because neither should be visible until the code reveals it.</li>
+            <li><strong>Add Piece 2 inside <span class="mono">&lt;script&gt;</span> tags just before <span class="mono">&lt;/body&gt;</span></strong> — the questions data, the two state variables, and one handle per element, fetched with <span class="mono">getElementById</span>. The script goes <em>after</em> the elements for a reason: the browser runs a script when it reaches it, and <span class="mono">getElementById</span> can only find elements that already exist above it.</li>
+            <li><strong>Add Piece 3 — the four functions and the wiring.</strong> <span class="mono">showQuestion</span> and <span class="mono">chooseAnswer</span> first, then <span class="mono">nextStep</span> and <span class="mono">restart</span>, then the two <span class="mono">addEventListener</span> lines and the single <span class="mono">showQuestion()</span> call that draws question 1 when the page loads.</li>
+            <li><strong>Run it and play it through</strong> — in the editor below, or by opening your own file in a browser. Answer all three questions, reach the end screen, restart. Part 3 will check this run properly; here, just confirm it lives.</li>
+            <li><strong>Make it yours.</strong> Replace the three questions with your own — any topic — keeping the shape exactly: a <span class="mono">question</span> string, an <span class="mono">answers</span> list, and <span class="mono">correct</span> as the position of the right answer, counting from 0. Then add a fourth question by adding one more object to the array — notice that no function changes. Run it and play your own quiz.</li>
+          </ol>
+          <pre><code><span class="c-com">&lt;!-- Piece 1a — in the &lt;head&gt;: a little style, so the answer buttons stack --&gt;</span>
+<span class="c-tag">&lt;style&gt;</span>
+  body { font-family: sans-serif; margin: 40px; background: #f4f5f3; color: #131713; }
+  h1 { font-size: 28px; }
+  #answers button { display: block; margin: 8px 0; padding: 10px 16px; font-size: 16px; cursor: pointer; }
+  #feedback { font-weight: bold; }
+<span class="c-tag">&lt;/style&gt;</span></code></pre>
+          <pre style="margin-top:12px"><code><span class="c-com">&lt;!-- Piece 1b — in the &lt;body&gt;: every element the script will look up, each with an id --&gt;</span>
+<span class="c-tag">&lt;h1&gt;</span>Mini Quiz<span class="c-tag">&lt;/h1&gt;</span>
+<span class="c-tag">&lt;p</span> <span class="c-attr">id</span>=<span class="c-str">"progress"</span><span class="c-tag">&gt;&lt;/p&gt;</span>
+<span class="c-tag">&lt;h2</span> <span class="c-attr">id</span>=<span class="c-str">"question"</span><span class="c-tag">&gt;&lt;/h2&gt;</span>
+<span class="c-tag">&lt;div</span> <span class="c-attr">id</span>=<span class="c-str">"answers"</span><span class="c-tag">&gt;&lt;/div&gt;</span>
+<span class="c-tag">&lt;p</span> <span class="c-attr">id</span>=<span class="c-str">"feedback"</span><span class="c-tag">&gt;&lt;/p&gt;</span>
+<span class="c-tag">&lt;p</span> <span class="c-attr">id</span>=<span class="c-str">"scoreLine"</span><span class="c-tag">&gt;&lt;/p&gt;</span>
+<span class="c-tag">&lt;button</span> <span class="c-attr">id</span>=<span class="c-str">"nextBtn"</span> <span class="c-attr">type</span>=<span class="c-str">"button"</span> <span class="c-attr">hidden</span><span class="c-tag">&gt;</span>Next question<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;div</span> <span class="c-attr">id</span>=<span class="c-str">"endScreen"</span> <span class="c-attr">hidden</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;h2&gt;</span>Quiz finished<span class="c-tag">&lt;/h2&gt;</span>
+  <span class="c-tag">&lt;p</span> <span class="c-attr">id</span>=<span class="c-str">"finalScore"</span><span class="c-tag">&gt;&lt;/p&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">id</span>=<span class="c-str">"restartBtn"</span> <span class="c-attr">type</span>=<span class="c-str">"button"</span><span class="c-tag">&gt;</span>Restart the quiz<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+          <pre style="margin-top:12px"><code><span class="c-com">// Piece 2 — the data, the state, and the element handles.
+// Inside &lt;script&gt; tags just before &lt;/body&gt;.</span>
+<span class="c-tag">const</span> questions = [
+  {
+    question: <span class="c-str">"In the quiz code, where do the questions live?"</span>,
+    answers: [<span class="c-str">"In an array of objects"</span>, <span class="c-str">"In the page's title"</span>, <span class="c-str">"In a CSS rule"</span>],
+    correct: <span class="c-num">0</span>
+  },
+  {
+    question: <span class="c-str">"What does the if check in chooseAnswer compare?"</span>,
+    answers: [<span class="c-str">"The score with the question count"</span>, <span class="c-str">"The clicked answer's index with the correct index"</span>, <span class="c-str">"The button's colour with the background"</span>],
+    correct: <span class="c-num">1</span>
+  },
+  {
+    question: <span class="c-str">"What calls chooseAnswer when a visitor taps an answer?"</span>,
+    answers: [<span class="c-str">"A loop"</span>, <span class="c-str">"The restart button"</span>, <span class="c-str">"A click event listener"</span>],
+    correct: <span class="c-num">2</span>
+  }
+];
+<span class="c-tag">let</span> current = <span class="c-num">0</span>;   <span class="c-com">// which question we're on</span>
+<span class="c-tag">let</span> score = <span class="c-num">0</span>;     <span class="c-com">// how many right answers so far</span>
+
+<span class="c-tag">const</span> progressEl = document.getElementById(<span class="c-str">"progress"</span>);
+<span class="c-tag">const</span> questionEl = document.getElementById(<span class="c-str">"question"</span>);
+<span class="c-tag">const</span> answersEl = document.getElementById(<span class="c-str">"answers"</span>);
+<span class="c-tag">const</span> feedbackEl = document.getElementById(<span class="c-str">"feedback"</span>);
+<span class="c-tag">const</span> scoreLineEl = document.getElementById(<span class="c-str">"scoreLine"</span>);
+<span class="c-tag">const</span> nextBtn = document.getElementById(<span class="c-str">"nextBtn"</span>);
+<span class="c-tag">const</span> endScreen = document.getElementById(<span class="c-str">"endScreen"</span>);
+<span class="c-tag">const</span> finalScoreEl = document.getElementById(<span class="c-str">"finalScore"</span>);
+<span class="c-tag">const</span> restartBtn = document.getElementById(<span class="c-str">"restartBtn"</span>);</code></pre>
+          <pre style="margin-top:12px"><code><span class="c-com">// Piece 3a — drawing a question, and judging an answer</span>
+<span class="c-tag">function</span> showQuestion() {
+  <span class="c-tag">const</span> q = questions[current];
+  progressEl.textContent = <span class="c-str">"Question "</span> + (current + <span class="c-num">1</span>) + <span class="c-str">" of "</span> + questions.length;
+  questionEl.textContent = q.question;
+  feedbackEl.textContent = <span class="c-str">""</span>;
+  nextBtn.hidden = <span class="c-num">true</span>;
+  answersEl.innerHTML = <span class="c-str">""</span>;
+  <span class="c-tag">for</span> (<span class="c-tag">let</span> i = <span class="c-num">0</span>; i &lt; q.answers.length; i++) {
+    <span class="c-tag">const</span> btn = document.createElement(<span class="c-str">"button"</span>);
+    btn.type = <span class="c-str">"button"</span>;
+    btn.textContent = q.answers[i];
+    btn.addEventListener(<span class="c-str">"click"</span>, <span class="c-tag">function</span>() { chooseAnswer(i); });
+    answersEl.appendChild(btn);
+  }
+  scoreLineEl.textContent = <span class="c-str">"Score: "</span> + score;
+}
+
+<span class="c-tag">function</span> chooseAnswer(index) {
+  <span class="c-tag">const</span> q = questions[current];
+  <span class="c-tag">const</span> buttons = answersEl.querySelectorAll(<span class="c-str">"button"</span>);
+  <span class="c-tag">for</span> (<span class="c-tag">let</span> i = <span class="c-num">0</span>; i &lt; buttons.length; i++) {
+    buttons[i].disabled = <span class="c-num">true</span>;   <span class="c-com">// one question counts once</span>
+  }
+  <span class="c-tag">if</span> (index === q.correct) {
+    score = score + <span class="c-num">1</span>;
+    feedbackEl.textContent = <span class="c-str">"Correct!"</span>;
+  } <span class="c-tag">else</span> {
+    feedbackEl.textContent = <span class="c-str">"Not quite — the correct answer was: "</span> + q.answers[q.correct];
+  }
+  scoreLineEl.textContent = <span class="c-str">"Score: "</span> + score;
+  <span class="c-tag">if</span> (current === questions.length - <span class="c-num">1</span>) {
+    nextBtn.textContent = <span class="c-str">"See my final score"</span>;
+  }
+  nextBtn.hidden = <span class="c-num">false</span>;
+}</code></pre>
+          <pre style="margin-top:12px"><code><span class="c-com">// Piece 3b — advancing, finishing, restarting — and the wiring</span>
+<span class="c-tag">function</span> nextStep() {
+  current = current + <span class="c-num">1</span>;
+  <span class="c-tag">if</span> (current &lt; questions.length) {
+    showQuestion();
+  } <span class="c-tag">else</span> {
+    progressEl.textContent = <span class="c-str">""</span>;
+    questionEl.textContent = <span class="c-str">""</span>;
+    answersEl.innerHTML = <span class="c-str">""</span>;
+    feedbackEl.textContent = <span class="c-str">""</span>;
+    scoreLineEl.textContent = <span class="c-str">""</span>;
+    nextBtn.hidden = <span class="c-num">true</span>;
+    finalScoreEl.textContent = <span class="c-str">"You scored "</span> + score + <span class="c-str">" out of "</span> + questions.length + <span class="c-str">"."</span>;
+    endScreen.hidden = <span class="c-num">false</span>;
+  }
+}
+
+<span class="c-tag">function</span> restart() {
+  current = <span class="c-num">0</span>;
+  score = <span class="c-num">0</span>;
+  endScreen.hidden = <span class="c-num">true</span>;
+  nextBtn.textContent = <span class="c-str">"Next question"</span>;
+  showQuestion();
+}
+
+nextBtn.addEventListener(<span class="c-str">"click"</span>, nextStep);
+restartBtn.addEventListener(<span class="c-str">"click"</span>, restart);
+showQuestion();   <span class="c-com">// draw question 1 when the page loads</span></code></pre>
+          <div class="editor tall" data-editor>
+            <div class="editor-head"><strong>The in-lesson editor</strong><span>The complete quiz is loaded — press Run, play it through to the end screen, then change the questions to your own and run it again</span></div>
+            <label class="sr-only" for="ed-r2">Returner Stage 2 code editor</label>
+            <textarea id="ed-r2" spellcheck="false" rows="28">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Mini Quiz&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; margin: 40px; background: #f4f5f3; color: #131713; }
+    h1 { font-size: 28px; }
+    #answers button { display: block; margin: 8px 0; padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    #feedback { font-weight: bold; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mini Quiz&lt;/h1&gt;
+  &lt;p id="progress"&gt;&lt;/p&gt;
+  &lt;h2 id="question"&gt;&lt;/h2&gt;
+  &lt;div id="answers"&gt;&lt;/div&gt;
+  &lt;p id="feedback"&gt;&lt;/p&gt;
+  &lt;p id="scoreLine"&gt;&lt;/p&gt;
+  &lt;button id="nextBtn" type="button" hidden&gt;Next question&lt;/button&gt;
+  &lt;div id="endScreen" hidden&gt;
+    &lt;h2&gt;Quiz finished&lt;/h2&gt;
+    &lt;p id="finalScore"&gt;&lt;/p&gt;
+    &lt;button id="restartBtn" type="button"&gt;Restart the quiz&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    const questions = [
+      {
+        question: "In the quiz code, where do the questions live?",
+        answers: ["In an array of objects", "In the page's title", "In a CSS rule"],
+        correct: 0
+      },
+      {
+        question: "What does the if check in chooseAnswer compare?",
+        answers: ["The score with the question count", "The clicked answer's index with the correct index", "The button's colour with the background"],
+        correct: 1
+      },
+      {
+        question: "What calls chooseAnswer when a visitor taps an answer?",
+        answers: ["A loop", "The restart button", "A click event listener"],
+        correct: 2
+      }
+    ];
+    let current = 0;
+    let score = 0;
+
+    const progressEl = document.getElementById("progress");
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const scoreLineEl = document.getElementById("scoreLine");
+    const nextBtn = document.getElementById("nextBtn");
+    const endScreen = document.getElementById("endScreen");
+    const finalScoreEl = document.getElementById("finalScore");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function showQuestion() {
+      const q = questions[current];
+      progressEl.textContent = "Question " + (current + 1) + " of " + questions.length;
+      questionEl.textContent = q.question;
+      feedbackEl.textContent = "";
+      nextBtn.hidden = true;
+      answersEl.innerHTML = "";
+      for (let i = 0; i &lt; q.answers.length; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.answers[i];
+        btn.addEventListener("click", function() { chooseAnswer(i); });
+        answersEl.appendChild(btn);
+      }
+      scoreLineEl.textContent = "Score: " + score;
+    }
+
+    function chooseAnswer(index) {
+      const q = questions[current];
+      const buttons = answersEl.querySelectorAll("button");
+      for (let i = 0; i &lt; buttons.length; i++) {
+        buttons[i].disabled = true;
+      }
+      if (index === q.correct) {
+        score = score + 1;
+        feedbackEl.textContent = "Correct!";
+      } else {
+        feedbackEl.textContent = "Not quite — the correct answer was: " + q.answers[q.correct];
+      }
+      scoreLineEl.textContent = "Score: " + score;
+      if (current === questions.length - 1) {
+        nextBtn.textContent = "See my final score";
+      }
+      nextBtn.hidden = false;
+    }
+
+    function nextStep() {
+      current = current + 1;
+      if (current &lt; questions.length) {
+        showQuestion();
+      } else {
+        progressEl.textContent = "";
+        questionEl.textContent = "";
+        answersEl.innerHTML = "";
+        feedbackEl.textContent = "";
+        scoreLineEl.textContent = "";
+        nextBtn.hidden = true;
+        finalScoreEl.textContent = "You scored " + score + " out of " + questions.length + ".";
+        endScreen.hidden = false;
+      }
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      endScreen.hidden = true;
+      nextBtn.textContent = "Next question";
+      showQuestion();
+    }
+
+    nextBtn.addEventListener("click", nextStep);
+    restartBtn.addEventListener("click", restart);
+    showQuestion();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary" data-run>Run my quiz →</button>
+              <span class="editor-title" data-title-out></span>
+            </div>
+            <iframe data-preview title="Preview — the quiz your code makes" sandbox="allow-scripts"></iframe>
+          </div>
+          <p style="margin-top:12px">Writing this much code is computer work — that's why this part is labelled Computer needed — but the editor above runs on a phone too, so you can run the finished quiz and do Part 3's checks from the couch.</p>
+          <p style="margin-top:12px">Stuck for more than 15 minutes? Check this build's three famous traps first. <strong>The loop's <span class="mono">let</span>:</strong> in <span class="mono">showQuestion</span>, the button-making loop declares <span class="mono">let i</span> — with <span class="mono">var</span> instead, every button's click would end up passing the same final value of <span class="mono">i</span>, and every answer would be judged wrong. <strong>The ids:</strong> every name inside <span class="mono">getElementById("…")</span> must match an element's <span class="mono">id</span> letter for letter — a mismatch fails quietly and the quiz simply never appears. <strong>The counting:</strong> <span class="mono">correct</span> counts from 0, so if the first answer is the right one, <span class="mono">correct</span> is 0, not 1.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-r2-check" role="tabpanel" aria-labelledby="tab-r2-check">
+          <div class="lesson-video">
+            <span class="lesson-video-label">Watch this part</span>
+            <button type="button" class="video-facade" data-video-src="assets/peakademy-code-returner-s2p3-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p3-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 3 — Check it works" aria-label="Play the video — Returner Stage 2, Part 3 — Check it works"><img class="video-poster" src="assets/peakademy-code-returner-s2p3-video-poster.jpg" alt="" loading="lazy" width="640" height="360"><span class="video-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="video-duration" aria-hidden="true">2:56</span></button>
+            <button type="button" class="video-open-btn" data-video-src="assets/peakademy-code-returner-s2p3-video.mp4" data-video-poster="assets/peakademy-code-returner-s2p3-video-poster.jpg" data-video-label="Video — Returner Stage 2, Part 3 — Check it works" aria-label="Watch on its own page, best for fullscreen — Returner Stage 2, Part 3 — Check it works"><svg viewBox="0 0 24 24" width="19" height="19" focusable="false" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9v2H6v3H4zm11-5h3.5A1.5 1.5 0 0 1 20 5.5V9h-2V6h-3V4zM4 15h2v3h3v2H5.5A1.5 1.5 0 0 1 4 18.5V15zm14 0h2v3.5a1.5 1.5 0 0 1-1.5 1.5H15v-2h3v-3z" fill="currentColor"/></svg><span>Watch on its own page — best for fullscreen</span></button>
+          </div>
+          <div class="panel-meta"><h4>Check it like a QA engineer</h4><span class="dev-pill dev-phone">Phone OK</span></div>
+          <p>Run these against the quiz you built in Part 2 — in the editor preview above, or your own file in a browser — in order. Every step states exactly what you should see; if you see anything else, that step has found a bug, and the step itself tells you where to look. Play the quiz with the original three questions for these checks, before or after making it yours:</p>
+          <ul class="checklist">
+            <li><span class="check-box">✓</span><span><strong>Fresh start:</strong> run (or reload) the quiz. You should see <strong>“Question 1 of 3”</strong>, the question <strong>“In the quiz code, where do the questions live?”</strong>, three answer buttons, and <strong>“Score: 0”</strong>. The feedback line is empty and there is <strong>no Next button yet</strong> — it only appears after you answer.</span></li>
+            <li><span class="check-box">✓</span><span><strong>Answer the first question correctly:</strong> click <strong>“In an array of objects.”</strong> The feedback reads <strong>“Correct!”</strong>, the score line reads <strong>“Score: 1”</strong>, and a <strong>“Next question”</strong> button appears. All three answer buttons are now disabled — click a different answer and <strong>nothing changes</strong>: the feedback still reads “Correct!” and the score still reads “Score: 1”. One question counts once.</span></li>
+            <li><span class="check-box"></span><span><strong>Advance, and miss one on purpose:</strong> click “Next question” — you should see <strong>“Question 2 of 3”</strong>, the feedback line cleared, and the score still <strong>“Score: 1”</strong>. Now click <strong>“The score with the question count”</strong> (a wrong answer). The feedback reads <strong>“Not quite — the correct answer was: The clicked answer's index with the correct index”</strong> and the score still reads <strong>“Score: 1”</strong>.</span></li>
+            <li><span class="check-box"></span><span><strong>Finish the quiz:</strong> click “Next question”, then on Question 3 click <strong>“A click event listener.”</strong> The feedback reads <strong>“Correct!”</strong>, the score reads <strong>“Score: 2”</strong>, and the button under the feedback now reads <strong>“See my final score”</strong> instead of “Next question”. Click it: the question and answers disappear, and the end screen shows <strong>“You scored 2 out of 3.”</strong> with a <strong>“Restart the quiz”</strong> button.</span></li>
+            <li><span class="check-box"></span><span><strong>Restart, then explain it:</strong> click “Restart the quiz” — the end screen disappears and you are back at <strong>“Question 1 of 3”</strong> with <strong>“Score: 0”</strong>: a fresh run, nothing carried over. Then, in your own words in your notes: <strong>where do the questions live, and what happens, step by step, between a click on an answer and the feedback appearing?</strong> If you can't trace it, re-read Part 1's click trace — that's the gap, not you.</span></li>
+          </ul>
+          <p style="margin-top:12px">Passed all five? You hold JavaScript as a working tool, not a list of definitions: data in arrays and objects, functions with one job each, a decision, a loop, and events — one small program, every part of which you can point at and explain. Stage 3 takes the next step: instead of clicking through checks like Part 3 by hand, you write them as code that runs itself.</p>
         </div>
       </div>
     </div>
